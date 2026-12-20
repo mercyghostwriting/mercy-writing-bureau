@@ -735,9 +735,9 @@
 .mercy-hero-portrait {
   align-self: stretch;
   display: grid;
-  place-items: center;
+  place-items: stretch center;
   margin: 0;
-  padding: clamp(1.5rem, 4vw, 4rem);
+  padding-inline: clamp(1.5rem, 4vw, 4rem);
 }
 .mercy-hero-portrait img {
   display: block;
@@ -835,9 +835,11 @@
   max-height: none;
   width: min(100%, 32rem);
   box-sizing: border-box;
-  border: clamp(6px, 0.65vw, 10px) solid #fff7ef;
+  border: clamp(6px, 0.65vw, 10px) solid #791f2a;
   box-shadow: 0 0 0 1px #38212b66, 0 12px 30px #24151e33;
-  height: auto;
+  height: 100%;
+  background: #656164;
+  object-position: center;
 }
 .client-reviews {
   background: #f3e6d8;
