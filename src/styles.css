@@ -735,11 +735,12 @@
 .mercy-hero-portrait {
   align-self: stretch;
   display: grid;
-  place-items: center;
+  place-items: end center;
   margin: 0;
 }
 .mercy-hero-portrait img {
   display: block;
+  object-position: center bottom;
   width: 100%;
   height: auto;
   max-height: min(88svh, 56rem);
