@@ -296,16 +296,6 @@ The design must be visually connected to my uploaded profile picture and should 
 
 Before finalizing the site, make sure all 20 portfolio projects are included, every page works correctly, the mobile version looks polished, and every button leads to the correct section or page.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/96fdbf74-6205-462f-ab64-72a832d1bb4e).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Development
 
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
