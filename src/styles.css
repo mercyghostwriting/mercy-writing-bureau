@@ -832,10 +832,16 @@
 }
 .mercy-hero-portrait img {
   max-height: none;
-  width: auto;
-  max-width: 100%;
-  height: clamp(34rem, 52vw, 53rem);
-  object-fit: contain;
+  width: min(100%, clamp(25.5rem, 39vw, 39.75rem));
+  height: auto;
+  /* Feather the studio backdrop while keeping the face and hair opaque. */
+  --portrait-fade: linear-gradient(to right, transparent, #000 19%, #000 81%, transparent),
+    radial-gradient(ellipse 50% 18% at 50% 0%, #000 32%, transparent 100%),
+    linear-gradient(to bottom, transparent, #000 10%);
+  -webkit-mask-image: var(--portrait-fade);
+  -webkit-mask-composite: source-in, source-over;
+  mask-image: var(--portrait-fade);
+  mask-composite: intersect, add;
 }
 .client-reviews {
   background: #f3e6d8;
@@ -853,7 +859,7 @@
     background: linear-gradient(#3c3037, #656164);
   }
   .mercy-hero-portrait img {
-    height: min(120vw, 36rem);
+    width: min(90vw, 27rem, 100%);
   }
 }
 
