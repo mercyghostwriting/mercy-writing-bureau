@@ -118,9 +118,9 @@ function Home() {
             </div>
             <figure className="mercy-hero-portrait">
               <img
-                src="/mercy-hero.webp"
-                width={800}
-                height={1066}
+                src="/mercy-portrait-transparent.png"
+                width={1087}
+                height={1447}
                 alt="Mercy wearing a white turtleneck and red glasses"
                 fetchPriority="high"
               />
