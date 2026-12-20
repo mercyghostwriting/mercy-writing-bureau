@@ -867,3 +867,117 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Homepage navigation over the writing desk photograph. */
+.editorial-home > .bureau-masthead {
+  position: fixed;
+  inset: 0 0 auto;
+  background: rgb(12 10 13 / 40%);
+  border: 0;
+  font-family: Poppins, sans-serif;
+}
+.editorial-home > .bureau-masthead.backdrop-blur-md {
+  background: rgb(16 11 13 / 94%);
+}
+.editorial-home .bureau-masthead nav {
+  min-height: 4.25rem;
+  padding-block: .65rem;
+}
+.editorial-home .bureau-masthead nav a {
+  color: white;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.editorial-home .bureau-masthead nav .bureau-wordmark {
+  font: 700 clamp(1rem, 1.55vw, 1.35rem)/1.2 Poppins, sans-serif;
+  letter-spacing: -.035em;
+}
+.editorial-home .bureau-wordmark span::after {
+  content: ".";
+  color: #fc6060;
+}
+.editorial-home .bureau-symbol {
+  width: 2.35rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: normal;
+}
+.editorial-home .bureau-masthead nav .bureau-button {
+  background: transparent;
+  padding: 0;
+  font-size: .82rem;
+}
+.editorial-home .bureau-masthead nav ul a,
+.editorial-home .bureau-masthead nav .bureau-button {
+  text-decoration: none;
+  padding-bottom: .2rem;
+  border-bottom: 2px solid transparent;
+}
+.editorial-home .bureau-masthead nav ul a[href="/"],
+.editorial-home .bureau-masthead nav a:not(.bureau-wordmark):hover {
+  border-bottom-color: #fc6060;
+}
+.editorial-home .bureau-masthead nav button span {
+  background: white;
+}
+.editorial-home .editorial-hero {
+  border: 0;
+  font-family: Poppins, sans-serif;
+}
+.editorial-hero-grid .editorial-hero-copy h1 {
+  font: 700 clamp(2.6rem, 4.9vw, 5.4rem)/1.12 Poppins, sans-serif;
+  letter-spacing: -.04em;
+  background: linear-gradient(155deg, #ff8b86 5%, #ffda9f 72%, #ffab93);
+  background-clip: text;
+  color: transparent;
+  margin-block: .7rem 1.15rem;
+}
+.editorial-hero-grid .editorial-hero-copy h1 em {
+  color: inherit;
+  font-style: normal;
+}
+.editorial-hero-grid .editorial-label {
+  color: #ffa49b;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.editorial-hero-copy > p:not(.editorial-label) {
+  color: white;
+  font-size: clamp(.91rem, 1.08vw, 1.1rem);
+  line-height: 1.7;
+  max-width: 48ch;
+}
+.editorial-hero-copy .editorial-actions {
+  font-size: .875rem;
+  color: white;
+}
+.editorial-hero-copy .bureau-button {
+  background: transparent;
+  border: 2px solid #fc6060;
+  border-radius: 100px;
+  padding: .8rem 1.65rem;
+  font-weight: 500;
+}
+.editorial-hero-copy .bureau-button:hover {
+  background: #9c303a;
+}
+.editorial-hero-copy .editorial-link {
+  font-weight: 400;
+}
+@media (min-width: 761px) {
+  .editorial-hero-copy {
+    padding-top: 7rem;
+    padding-left: clamp(7vw, (100vw - 68rem) / 2, 13vw);
+    width: 54%;
+  }
+}
+@media (max-width: 760px) {
+  .editorial-hero-grid img {
+    top: 4.25rem;
+  }
+  .editorial-hero-copy {
+    padding-top: calc(4.25rem + min(82vw, 25rem));
+  }
+}
