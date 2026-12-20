@@ -96,14 +96,14 @@ function Home() {
       <SiteNav />
       <main>
         <section className="editorial-hero">
-          <div className="editorial-hero-grid portrait-hero-grid">
+          <div className="editorial-hero-grid">
             <div className="editorial-hero-copy">
               <p className="editorial-label">Hi, I’m Mercy.</p>
               <h1>
                 I write books that <em>sound like you.</em>
               </h1>
               <p>
-                I’m a ghostwriter, editor, and founder of The Wrting Bureau. For seven years, I’ve
+                I’m a ghostwriter, editor, and founder of The Writing Bureau. For seven years, I’ve
                 helped authors turn notes, interviews, and unfinished drafts into books they’re
                 proud to put their names on.
               </p>
@@ -116,15 +116,13 @@ function Home() {
                 </Link>
               </div>
             </div>
-            <figure className="mercy-hero-portrait">
-              <img
-                src="/mercy-hero.webp"
-                width={800}
-                height={1066}
-                alt="Mercy wearing a white turtleneck and red glasses"
-                fetchPriority="high"
-              />
-            </figure>
+            <img
+              src="/mercy-writing.webp"
+              width={1774}
+              height={887}
+              alt="Mercy writing at her desk beside a window"
+              fetchPriority="high"
+            />
           </div>
         </section>
         <section className="editorial-work">
