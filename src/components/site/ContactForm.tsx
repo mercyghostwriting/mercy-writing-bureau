@@ -3,7 +3,7 @@ import {projects} from "@/data/content";
 import { CONTACT_EMAIL } from "@/data/content";
 import { useState } from "react";
 
-const field = "w-full border border-input bg-card p-3 text-foreground";
+const field = "w-full min-w-0 max-w-full border border-input bg-card p-3 text-foreground";
 
 export function ContactForm({ initialService,book,words }: { initialService: string;book?:string;words?:string }) {
   const project=projects.find(x=>x.id===book);
@@ -62,7 +62,7 @@ export function ContactForm({ initialService,book,words }: { initialService: str
       )}
       <label className="grid gap-2">
         Project stage<select name="stage" className={field}>{["Exploring options","Idea or notes","Outline","Partial manuscript","Complete draft","Ready to publish"].map(x=><option key={x}>{x}</option>)}</select></label>
-      <div className="grid gap-4 sm:grid-cols-2"><label className="grid gap-2">Word count (optional)<input className={field} type="number" min="1" name="words" defaultValue={words && /^\d{1,7}$/.test(words)?words:""}/></label><label className="grid gap-2">Target date (optional)<input className={field} type="date" name="deadline"/></label></div>
+      <div className="grid gap-4 lg:grid-cols-2"><label className="grid gap-2">Word count (optional)<input className={field} type="number" min="1" name="words" defaultValue={words && /^\d{1,7}$/.test(words)?words:""}/></label><label className="grid gap-2">Target date (optional)<input className={field} type="date" name="deadline"/></label></div>
       <label className="grid gap-2">Project details
         <textarea
           name="details"

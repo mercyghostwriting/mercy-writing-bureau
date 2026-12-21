@@ -6,10 +6,12 @@ export function PageShell({
   title,
   intro,
   children,
+  fullBleed = false,
 }: {
   eyebrow: string;
   title: string;
   intro?: string;
+  fullBleed?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -29,9 +31,11 @@ export function PageShell({
             ) : null}
           </div>
         </header>
+        {fullBleed ? <section>{children}</section> : (
         <section className="px-5 py-16 lg:px-8 lg:py-24">
           <div className="mx-auto max-w-6xl">{children}</div>
         </section>
+        )}
       </main>
       <SiteFooter />
     </div>
