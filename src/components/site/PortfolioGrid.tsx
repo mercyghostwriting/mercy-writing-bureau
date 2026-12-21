@@ -40,6 +40,10 @@ export function PortfolioGrid() {
             </h2>
             <p className="mt-3 font-semibold">{project.service}</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">{project.summary}</p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{project.overview.split("\n\n")[1]}</p>
+            {project.outcome && (
+              <p className="mt-5 border-l-2 border-primary pl-4 leading-relaxed">{project.outcome}</p>
+            )}
             <Link
               to="/portfolio/$projectId"
               params={{ projectId: project.id }}

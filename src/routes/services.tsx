@@ -6,7 +6,7 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
   head: () => ({
     meta: [
-      { title: "Writing, Editing & Translation Services | The Wrting Bureau" },
+      { title: "Writing, Editing & Translation Services | The Writing Bureau" },
       {
         name: "description",
         content:

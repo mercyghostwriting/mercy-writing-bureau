@@ -64,7 +64,9 @@ function Row({ label, value }: { label: string; value?: string }) {
   return (
     <div className="border-b border-border py-5">
       <h2 className="text-[0.7rem] tracking-[0.2em] text-accent uppercase">{label}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value}</p>
+      {value.split("\n\n").map((paragraph) => (
+        <p key={paragraph} className="mt-3 leading-relaxed text-muted-foreground">{paragraph}</p>
+      ))}
     </div>
   );
 }
@@ -159,7 +161,9 @@ function CaseStudy() {
               <Row label="My contribution" value={project.contribution} />
               <Row label="Approach and writing process" value={project.approach} />
               <Row label="Final deliverables" value={project.deliverables} />
-              {project.result ? <Row label="Result" value={project.result} /> : null}
+              {project.outcome ? (
+                <Row label="After the project" value={project.outcome} />
+              ) : project.result ? <Row label="Result" value={project.result} /> : null}
 
               {project.testimonial ? (
                 <figure className="mt-8 border-l-2 border-accent pl-6">

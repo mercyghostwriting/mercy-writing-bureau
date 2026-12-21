@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contact")({
         content:
           "Tell me about your book idea, word count and publishing goals. I'll review the details and recommend the best next step for your manuscript.",
       },
-      { property: "og:title", content: "Contact The Wrting Bureau" },
+      { property: "og:title", content: "Contact The Writing Bureau" },
       {
         property: "og:description",
         content: "Send your book idea and goals — I'll recommend the right next step.",
@@ -41,7 +41,7 @@ function ContactPage() {
           <div className="overflow-hidden border border-border bg-secondary/40">
             <img
               src="/mercy-green.webp"
-              alt="Mercy, professional ghostwriter and founder of The Wrting Bureau"
+              alt="Mercy, professional ghostwriter and founder of The Writing Bureau"
               loading="lazy"
               width={720}
               height={960}

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
     meta: [
-      { title: "The Wrting Bureau | Book Writing, Editing & Translation" },
+      { title: "The Writing Bureau | Book Writing, Editing & Translation" },
       {
         name: "description",
         content:
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "The Wrting Bureau | Book Writing, Editing & Translation",
+        content: "The Writing Bureau | Book Writing, Editing & Translation",
       },
       {
         property: "og:description",
@@ -24,17 +24,17 @@ export const Route = createFileRoute("/")({
           "Your story, professionally written in your voice. Business books, memoirs, personal development and fiction ghostwriting, editing and publishing support.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://thewrtingbureau.vercel.app/" },
+      { property: "og:url", content: "https://mercy-writing-bureau.vercel.app/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://thewrtingbureau.vercel.app/" }],
+    links: [{ rel: "canonical", href: "https://mercy-writing-bureau.vercel.app/" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
-          name: "The Wrting Bureau",
+          name: "The Writing Bureau",
           description:
             "Professional book ghostwriting, developmental editing and publishing support for fiction and nonfiction authors.",
           serviceType: "Ghostwriting and book editing services",
@@ -61,33 +61,37 @@ const offers = [
 
 const reasons = [
   [
-    "Your voice guides the draft",
-    "I work from the way you speak, the words you choose, and the details you notice. A sample chapter gives us a chance to fine-tune the voice early.",
+    "We help you decide where to begin",
+    "Send us a chapter, a voice note or the outline you’ve been carrying around for months. We’ll tell you what’s already working, where a reader might get lost and which part deserves attention first. Sometimes the most useful first step is a chapter plan. Sometimes it’s a close edit of the pages you already have."
   ],
   [
-    "We find the shape of the book first",
-    "For a new manuscript, I help you decide what belongs in the book, what readers need to know first, and how each chapter moves the story or argument forward.",
+    "You hear your voice early",
+    "We listen for the way you tell a story, including where you pause, what makes you laugh and which words you’d never use. You can review a sample chapter early and point to any line that sounds unlike you. Those decisions guide the rest of the draft."
   ],
   [
-    "You can start with a smaller piece",
-    "If you’re still figuring out the direction, we can start with an outline, a sample chapter, or a review of your draft before agreeing on the full manuscript.",
+    "We plan around the reader",
+    "A memoir might open on the day everything changed, even if the family history goes back decades. A business book might start with a decision your reader faces every week. We explain what each chapter contributes and why it belongs where it does, so you can see how the whole book will work."
   ],
   [
-    "You see the work as it develops",
-    "We agree on checkpoints before drafting begins. You can give feedback while the book is taking shape, when changes are easier to make.",
+    "You stay involved in the decisions",
+    "We agree on milestones and review points before drafting. As you read each section, you can correct a detail, flag a change in tone or ask us to slow down a scene. We carry that feedback into the next chapters and revisit earlier pages when a decision affects the whole book."
   ],
   [
-    "Sensitive material stays private",
-    "Your interviews, notes, and drafts are confidential. If you’d like an NDA in place before sharing details, I can arrange that.",
+    "Your private material stays in your hands",
+    "Before we write about a sensitive experience, we agree on which details belong in the book, which names should change and what you want kept off the page. We can work under an NDA and use written questions when you’d prefer to answer in your own time."
   ],
   [
-    "The edit fits the draft",
-    "A draft with structural problems needs different work from one that’s ready for a final proofread. I’ll explain what I see and what each stage would cover.",
+    "We work with the draft you have",
+    "If the middle of your novel drags, we look at what changes from scene to scene. If a practical guide keeps circling the same point, we trace the repetition across chapters. You’ll know which changes affect the structure and which can be handled in a line edit or proofread."
   ],
   [
-    "We plan for the handover",
-    "We agree on the files you’ll receive and when they’re due. If you need print or ebook formatting, we can include that in the scope from the start.",
+    "We ask before filling in the gaps",
+    "A missing date, a half-remembered conversation or a claim without a source can change how a chapter reads. We bring those questions back to you. For nonfiction, we distinguish what you remember firsthand from what needs supporting material or a more careful choice of words."
   ],
+  [
+    "We plan for the edition you want to publish",
+    "A paperback, a Kindle edition and a workbook ask different things of a page. We agree on the files you need at the outset. When formatting is included, we prepare chapter openings, navigation, front and back matter, and the space readers need to complete exercises."
+  ]
 ] as const;
 
 function Home() {
@@ -193,24 +197,12 @@ function Home() {
         </section>
         <section className="editorial-wrap why-bureau" aria-labelledby="why-bureau-title">
           <div className="why-bureau-lead">
-            <img
-              src="/mercy-about.webp"
-              alt="Mercy, founder of The Writing Bureau"
-              width={720}
-              height={960}
-              loading="lazy"
-            />
-            <div>
-              <p className="eyebrow">Why The Writing Bureau</p>
-              <h2 id="why-bureau-title">You can bring the book at any stage.</h2>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                A notebook, a folder of recordings, and a full manuscript all call for different
-                kinds of help. We’ll start with what you have and agree on what you need from me.
-              </p>
-              <Link to="/contact" className="editorial-link mt-5 inline-block">
-                Tell me where you’re at ↗
-              </Link>
-            </div>
+            <h2 id="why-bureau-title">Why choose The Writing Bureau?</h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">
+              You know what you want readers to take away from your book. Our job is to help you
+              decide what belongs on the page, how to tell it and where your reader needs more
+              from you. Here’s how we work together from the first notes to the final chapter.
+            </p>
           </div>
           <div className="why-bureau-points">
             {reasons.map(([title, detail]) => (
@@ -220,6 +212,9 @@ function Home() {
               </article>
             ))}
           </div>
+          <Link to="/contact" className="editorial-link mt-5 inline-block">
+            Tell us about your book ↗
+          </Link>
         </section>
         <section id="faq" className="editorial-wrap homepage-faq" aria-labelledby="faq-title">
           <h2 id="faq-title">Questions authors ask before we begin</h2>

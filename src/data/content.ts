@@ -30,6 +30,7 @@ export type Project = {
   approach?: string;
   deliverables?: string;
   result?: string;
+  outcome?: string;
   testimonial?: { quote: string; author: string };
 };
 
@@ -56,11 +57,9 @@ const numbersGame: Project = {
   service:
     "Nonfiction manuscript development, editing, book organization, and publishing preparation",
   wordCount: "15 chapters, including a conclusion and author section",
-  summary:
-    "A practical financial and business book that helps readers understand the numbers behind their income, expenses, decisions, and long-term progress. The completed manuscript contains 15 structured chapters and was edited, organized, and formatted into a professional 6 × 9 edition ready for Lulu publishing.",
+  summary: "A busy month can look like a successful one until the bills come due. The Numbers Game! asks entrepreneurs to look at what they earned, what it cost to earn it and how much of that income they actually kept.",
   confidential: false,
-  overview:
-    "The Numbers Game! is a financial education and personal-development book built around a straightforward principle: meaningful financial progress depends on understanding and managing the numbers behind everyday decisions. The book transforms financial concepts into structured lessons that readers can understand and apply without requiring an advanced background in finance.",
+  overview: "Imagine finishing the month with more customers, longer hours and the same amount left in the bank. Where did the extra money go? That gap between effort and reward is the starting point for this fifteen-chapter book. It gives readers a way to examine a disappointing result without assuming the answer is simply to work harder.\n\nThe book follows money through the decisions that shape an ordinary working month. Income tells one part of the story. Recurring expenses, the cost of doing business and the habits behind everyday spending fill in the rest. A choice that looks affordable on its own can take on a different meaning when the reader sees how often it comes around.\n\nThe questions become personal as the chapters progress. What would count as progress for someone whose income changes from month to month? Which figures would show whether a new way of working was paying off? By the conclusion, the reader has a way to compare the results of a decision with the reasons they made it in the first place.",
   objective:
     "The objective was to develop a practical and accessible book that would help readers evaluate their financial behaviour, understand how their decisions affect their results, and make more informed choices about money, work, and personal progress. The manuscript needed to feel educational without becoming overly technical or difficult to follow.",
   scope:
@@ -84,11 +83,10 @@ const brokeToWealth: Project = {
   category: "Personal Development",
   service: "Nonfiction editing, rewriting, structural development, and manuscript refinement",
   wordCount: "Approximately 186–187 formatted pages",
-  summary:
-    "A practical personal-finance book designed to help readers improve their financial habits, reduce unnecessary spending, manage debt, increase income, and build long-term wealth. The manuscript combines straightforward explanations with weekly missions, examples, exercises, and realistic action steps.",
+  summary: "For someone who runs out of money before payday, a long-term wealth plan can feel impossibly distant. This book breaks the distance down into weekly missions, beginning with the money already coming in and the commitments waiting for it.",
   confidential: false,
-  overview:
-    "From Being Broke to Building Wealth is a structured personal-finance guide that turns broad financial principles into practical weekly actions. It covers budgeting, spending, debt reduction, income growth, side hustles, financial planning, and sustainable wealth-building habits.",
+  overview: "A reader can understand the importance of saving and still have no idea what to do on Friday when several bills are due at once. From Being Broke to Building Wealth begins in that uncomfortable space. The first job is to see where a week’s money goes, including the small purchases that are easy to forget and the payments already spoken for before payday.\n\nEach chapter gives the reader something to try before moving on. The weekly missions bring spending habits, budgeting and debt into the same conversation. A reader who has already cut every expense they reasonably can will recognize the point where the question changes. What would it take to earn more, and how much time and money would a side business require before it helped?\n\nThe later material brings those decisions into a longer financial plan. Readers return to the figures they started with, look at what changed and decide which habits they could sustain through a difficult month. The exercises give them a record of their own choices to consult when the next decision comes along.",
+  outcome: "Since publication, From Being Broke to Building Wealth has recorded strong sales on Amazon and attracted numerous reader reviews.",
   objective:
     "The client wanted a useful and accessible book that would help readers move from financial uncertainty to greater control over their money. The material needed to be practical, motivating, properly organized, and understandable to readers without advanced financial knowledge.",
   scope:
@@ -116,8 +114,9 @@ export const projects: Project[] = [
     "wordCount": "One minute per entry",
     "coverImage": "/covers/03.webp",
     "confidential": false,
-    "summary": "A bathroom reader for anyone who picks up a book for a minute and ends up staying for three more facts. Open anywhere, read one entry, and come away with something worth repeating.",
-    "overview": "The joke is on the cover. Inside, each piece has about a minute to make a curious reader care about a subject they may never have thought to look up. There’s no running argument to follow and no need to remember where you stopped. Each page offers the small pleasure of finding out something unexpected in the middle of an ordinary day.",
+    summary: "A man settles down in the bathroom with a book and every intention of reading just one page. That’s the joke behind Poop and Learn. The challenge for the writing was to give him a good reason to stay for the next one.",
+    overview: "The title makes a promise about time. You can open this book anywhere, spend about a minute with it and close it knowing something you didn’t know when you sat down. It’s a collection of bite-sized facts for the kind of reader who loves a good explanation but rarely sets aside an hour to read a reference book.\n\nWhat makes a fact worth a whole page? Sometimes the surprising part is the explanation behind it. Sometimes it’s the familiar assumption the fact overturns. Each entry gives the reader enough context to understand why a detail is interesting and to tell it to somebody else later without having to reach for the book.\n\nThe bathroom setting gives the collection its sense of humor. The writing can afford to take the reader’s curiosity seriously because the title and cover have already delivered the joke. There’s no penalty for skipping ahead, losing your place or leaving halfway through a chapter. The next page is another way in.",
+    outcome: "Poop and Learn has seen strong sales on Amazon and received numerous reader reviews.",
     "contribution": "I worked with the short reading time as a limit on how much ground each entry could cover. One interesting question, a clear explanation and a memorable detail were enough. For the cover, I leaned into the absurd seriousness of a grown man settling down with a good book in the bathroom."
   },
   {
@@ -129,8 +128,8 @@ export const projects: Project[] = [
     "service": "Original fiction and character development",
     "coverImage": "/covers/04.webp",
     "confidential": false,
-    "summary": "A young woman has built a network marketing business with the man she loves. When he betrays her, she can imagine ending the relationship. She has a much harder time imagining how she’ll earn a living the next morning.",
-    "overview": "The two of them have spent years giving other people reasons to believe in their future. Now she has to stand beside him at work while privately questioning everything they built together. Every commitment on the calendar gives them another reason to see each other. Every good day in the business makes it a little harder to decide what she can afford to leave behind.",
+    summary: "She built a network marketing business with the man she loves. Now she’s trying to work out whether she can leave him and keep the livelihood they built together. Even on days when she’s sure the relationship is over, there’s a meeting on the calendar that requires them both.",
+    overview: "To the people who work with them, the couple are proof of what two people can build together. They know how to share a room, how to pick up a point the other has missed and how to persuade someone else to believe in the future. In private, each betrayal makes that future harder for her to picture.\n\nShe can imagine the conversation that would end the relationship. What she struggles to imagine is the day after. Who will handle their shared responsibilities? How much of her income depends on their ability to keep working side by side? And how much of the life she has earned will everyone assume belonged to him?\n\nThe cruelest moments come when the work goes well. For a few hours, she can still see the partnership she once believed in. Then the meeting ends, the room empties and she has to decide what that feeling is worth. The story stays close to her as she tries to separate loyalty to the business, loyalty to him and the promises she once made to herself.",
     "contribution": "I wanted readers to feel the difference between deciding to leave and being able to leave. I kept bringing the couple back into the same professional space, where they still know how to work together. Their competence as partners makes the private betrayal harder to untangle."
   },
   {
@@ -142,8 +141,8 @@ export const projects: Project[] = [
     "service": "Romance writing and dialogue development",
     "coverImage": "/covers/05.webp",
     "confidential": false,
-    "summary": "Two strangers meet on a seaside pier at sunset and tell each other things they usually keep to themselves. Then one of them wants to meet again.",
-    "overview": "For one evening, neither of them has to worry about what the other will think tomorrow. The light is fading, the conversation comes easily, and both expect to go home with a story about someone they once met by the sea. A second meeting changes the terms. Now each of them has to decide how much of that first evening’s honesty they can live with in daylight.",
+    summary: "A conversation on a seaside pier feels unusually easy because neither stranger expects to see the other again. As the sky turns pink, they each let something slip that they would usually keep to themselves. The trouble begins when one evening no longer feels like enough.",
+    overview: "There’s a particular kind of freedom in talking to someone who knows nobody you know. You can give an honest answer without wondering how it will sound when it gets back to your friends. On a pier at sunset, two strangers find themselves enjoying that freedom a little more than either expected.\n\nAs the light changes, the gaps in their conversation grow comfortable. A question that might ordinarily feel too personal receives a careful answer. A moment that could have ended the encounter becomes an excuse to linger. By the time they have to leave, each knows something about the other that would have taken much longer to admit on a conventional first date.\n\nSeeing each other again means risking the memory of that evening. In daylight, they’ll have to decide whether the ease they felt belonged to the place, the hour or the person beside them. The romance develops through the small choices that follow, especially the moments when it would be simpler to retreat into a familiar version of themselves.",
     "contribution": "I built the opening around the small risks people take in conversation. A question gets a more candid answer than expected. A joke gives someone a chance to change the subject. I let those choices carry the attraction so the invitation to meet again would feel like a genuine risk."
   },
   {
@@ -156,8 +155,9 @@ export const projects: Project[] = [
     "wordCount": "Prologue, five chapters and epilogue",
     "coverImage": "/covers/06.webp",
     "confidential": false,
-    "summary": "A mother loses her son on Mother’s Day. Eleven weeks later, his father dies. While she tries to keep her business running, the time she spends alone behind the wheel becomes the one part of her day that belongs entirely to her.",
-    "overview": "People still need answers from her. There are decisions to make at work and a family whose grief has its own rhythms. In the car she can cry, pray, remember a conversation or simply sit in silence. Through those drives, the memoir follows the distance between the woman people depend on and the mother who is still trying to take in what happened.",
+    summary: "On Mother’s Day, a woman loses her son to gun violence. Eleven weeks later, his father dies. She still has a family to care for and a business to run. Alone behind the wheel, she finally has somewhere to be a grieving mother without anyone waiting for her to make a decision.",
+    overview: "Driving Solo begins with a loss that changes the meaning of Mother’s Day. Before the narrator can make sense of her son’s death, his father dies too. The two losses are close enough together that the people around her are still responding to the first when she has to find words for the second.\n\nAt work, the habits of leadership are almost automatic. There are questions she can answer, decisions she knows how to make and people who take comfort in seeing her do both. The difficulty comes when that competence persuades others that she must be coping. In the privacy of her car, she can let a memory interrupt her. She can cry, pray or drive in silence without having to explain the change in her face.\n\nAcross five central chapters, the memoir follows her through the practical demands of keeping a business alive and the intensely private work of mourning. Faith, therapy and a change of surroundings each have a place in her account. The drives keep bringing us back to the one place where she can admit how different one day feels from the next.",
+    outcome: "The author cried when she read the manuscript. She told me we had captured what she’d been trying to put into words. She recognized her own voice in the account of her son, her grief and the life she was still responsible for keeping together.",
     "contribution": "I worked from handwritten notes and personal recollections, using the drives as a recurring place for the narrator to speak freely. The five central chapters gave the memories a structure while leaving room for anger, faith and ordinary moments of relief to return in unexpected order."
   },
   {
@@ -170,8 +170,8 @@ export const projects: Project[] = [
     "wordCount": "Five chapters",
     "coverImage": "/covers/07.webp",
     "confidential": false,
-    "summary": "What could you learn about an ancient city by following its residents through an ordinary day? These chapters explore how work, social standing and local customs shaped the choices people made.",
-    "overview": "The book takes a close look at familiar questions. Who had a say in how the day was spent? Which tasks depended on other people? What could someone’s place in society tell you about the freedoms they took for granted? Looking at daily routines makes the differences between lives in the same community easier to see.",
+    summary: "A day in an ancient city looked very different depending on who controlled your time. Across five chapters, this history follows ordinary routines into questions of work, status and the obligations people owed one another.",
+    overview: "Imagine two people passing through the same market. One can spend the morning deciding what to buy. The other has been at work for hours and needs to get back before someone notices the delay. The street is the same, but the people moving through it have very different ideas of what the day allows.\n\nDaily Life in the Ancient World approaches history through questions like these. Who decided when work began? Whose labor made it possible for someone else to enjoy a leisurely afternoon? Which obligations came with belonging to a household or community? The chapters move between the small details of daily routines and the customs that gave those routines their shape.\n\nFor readers coming to ancient history for the first time, the familiarity of an errand or a working day offers a way into a less familiar social world. The further the reader follows an ordinary task, the more visible the differences in status, freedom and opportunity become.",
     "contribution": "I wrote five chapters for general readers. When the author asked for the internal headings to come out, I rebuilt the transitions around the people in each passage. A detail about someone’s routine could lead naturally into the custom that explained it."
   },
   {
@@ -183,8 +183,9 @@ export const projects: Project[] = [
     "service": "Novel outlining and worldbuilding",
     "coverImage": "/covers/08.webp",
     "confidential": false,
-    "summary": "A woman raised among humans survives a brutal attack when the shadows heal her. They also awaken the heir to a kingdom the world believed it had destroyed.",
-    "overview": "Five dominions remain. The return of a sixth threatens to draw them into war. The one person who can teach the lost heir to control her power is a prince prophesied to kill her. When he binds his life to hers, her growing strength begins to corrupt him. Reclaiming the throne may cost her the person whose fate is now inseparable from her own.",
+    summary: "A woman raised among humans survives an attack when the shadows heal her. She is the lost heir of Obsidian, a dominion believed to have been destroyed. The prince destined to kill her may be the only person who can teach her how to live with what she has become.",
+    overview: "Five dominions have learned to live with the absence of a sixth. When the heir of Obsidian awakens, the ruins of her inheritance offer something she has wanted all her life, a place where she belongs. They also give her enemies a reason to fear what she might do with a throne.\n\nThe Prince of Shadows takes her prisoner. A prophecy has already assigned him a role in her death, yet training her brings him close enough to understand how little control she has over the power that saved her. A forbidden ritual binds their lives together. The stronger she grows, the more deeply the magic corrupts him.\n\nAs she gathers the means to restore Obsidian, her desire for a home becomes harder to separate from her appetite for revenge. Assassins and envoys arrive with different ideas about who should rule. By the time the fight reaches the throne, the question is what kind of queen will emerge from it, and how much of the man bound to her will survive the victory.",
+    outcome: "The author is now working on the second book in the series. Our outline gave the sequel a starting point in the cost of the first victory, the consequences of the binding and an unresolved claim involving the heir of Bone.",
     "contribution": "I developed the outline around the consequences of the binding. Each gain in power changes the balance between the two leads as well as the political balance outside their walls. I mapped those shifts from the first awakening through the battle for the throne, leaving one succession question open for the next book."
   },
   {
@@ -197,8 +198,8 @@ export const projects: Project[] = [
     "wordCount": "Approximately 50,000 words",
     "coverImage": "/covers/09.webp",
     "confidential": false,
-    "summary": "Should I tell my employer? Who needs to know, and how much do I want to share? This workplace guide gives readers room to consider those questions on their own terms.",
-    "overview": "A person preparing for an interview may have very different concerns from someone who has worked with the same manager for years. The book considers the timing, language and personal stakes of disclosure across working life. Readers can follow the discussion from the beginning or go straight to the question that brought them to the book.",
+    summary: "A job candidate is weighing what to share before an interview. An established employee is wondering how to start a conversation with a manager they’ve known for years. Both are considering disability disclosure, but the timing, relationships and risks look different.",
+    overview: "The Disability Disclosure Playbook begins with a decision people can feel pressured to make before they’ve had time to work out what they want from the conversation. A reader might need a change in how a task is organized, want a colleague to understand an absence or simply be considering how much of their personal life they want to discuss at work.\n\nThe guide takes those concerns one at a time. What would the reader like the other person to understand? Who is in a position to help? Which details feel relevant, and which would they prefer to keep private? The answers can change as a person moves from applying for a role to working in it and taking on new responsibilities.\n\nSomeone facing a conversation tomorrow should be able to open the book at the relevant section and find a way to think it through. Someone still unsure about disclosure can take longer, revisit the same questions and consider what would make the conversation worthwhile for them.",
     "contribution": "I approached the manuscript as a reference readers might open halfway through. I condensed repeated explanations, kept essential context close to the decisions it informed and worked on a consistent hierarchy of headings for the paperback and ebook."
   },
   {
@@ -211,8 +212,8 @@ export const projects: Project[] = [
     "wordCount": "Four chapters and 16 illustration blocks",
     "coverImage": "/covers/10.webp",
     "confidential": false,
-    "summary": "Two friends, a cat and a winter afternoon near the Great Lake. The girls know the neighbors and the way home by heart. Then a frost fairy appears with a warning.",
-    "overview": "The Great Lake is familiar territory until the girls have a reason to look at it differently. A warning from a fairy is an unusual thing to carry through an afternoon, especially when there is still so much to explore. By the time the girls hear their mothers calling them home, the world they know has made room for a little magic.",
+    summary: "Two little girls set out on a snowy afternoon near the Great Lake. There’s a cat to keep track of, familiar neighbors nearby and plenty to explore before their mothers call them home. Then a frost fairy appears with a warning.",
+    overview: "The girls know this part of the world well. They know the people who live nearby and the sound of their mothers calling for them. On a winter afternoon, though, snow can make even familiar places look as if they belong in a fairy tale. This time, there really is a fairy.\n\nHer warning gives the friends a problem. They have an afternoon of exploring ahead of them, and now they have to decide what to make of a message from someone they’ve only just met. For a child listening to the story, there’s a pleasure in remembering the warning and wondering when the girls will remember it too.\n\nThe adventure unfolds over four short chapters, with sixteen places for illustrations to carry part of the story. Familiar faces, the cat and the return home give young readers something to recognize as the girls move between the everyday world of their neighborhood and the magic of the Great Lake.",
     "contribution": "I planned the story across sixteen illustrated sections, listening for where a young reader would want the page to turn. The pictures could show the first glimpse of the fairy. That left the dialogue free to reveal how differently the girls understood what they had seen."
   },
 ];

@@ -39,7 +39,7 @@ function About() {
               <div className="about-bio space-y-4">
                 <p>
                   Seven years in, and I still love the moment a client reads their finished book and
-                  says it sounds like them. That’s the job. I’m Mercy, the founder of The Wrting
+                  says it sounds like them. That’s the job. I’m Mercy, the founder of The Writing
                   Bureau, where I help authors turn ideas, interviews, and unfinished drafts into
                   books they’re proud to put their names on.
                 </p>
@@ -67,7 +67,7 @@ function About() {
                 </p>
                 <p>
                   Referrals from clients and colleagues brought me to Fiverr, and I work
-                  independently through The Wrting Bureau and collaborate with the creative team at{" "}
+                  independently through The Writing Bureau and collaborate with the creative team at{" "}
                   <a className="editorial-link" href="https://theintercontinentalatelier.org/">
                     The Intercontinental Atelier
                   </a>
@@ -93,7 +93,7 @@ function About() {
               src="/mercy-about.webp"
               width={720}
               height={960}
-              alt="Mercy, founder of The Wrting Bureau"
+              alt="Mercy, founder of The Writing Bureau"
             />
           </div>
 

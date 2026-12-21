@@ -28,7 +28,7 @@ export function SiteFooter() {
         <div className="bureau-footer-directory">
           <div>
             <Link to="/" className="colophon-name">
-              The Wrting Bureau<span>.</span>
+              The Writing Bureau<span>.</span>
             </Link>
             <p className="mt-5">Ghostwriting, editing, and translation.</p>
             <ContactIcons showCall={false} />
@@ -58,7 +58,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="colophon-meta">
-          <p>© {new Date().getFullYear()} The Wrting Bureau</p>
+          <p>© {new Date().getFullYear()} The Writing Bureau</p>
           <div className="flex flex-wrap gap-5">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
