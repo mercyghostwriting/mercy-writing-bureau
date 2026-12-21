@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
-import { services } from "@/data/content";
+import { guides } from "@/data/guides";
 
 export const Route = createFileRoute("/services")({
   component: ServicesPage,
@@ -45,50 +45,6 @@ const serviceDetails: Record<string, string> = {
     "Tell me your trim size and intended formats so we can agree on the print and ebook files you need.",
 };
 
-function ServicesPage() {
-  return (
-    <PageShell
-      eyebrow="Services"
-      title="Book Writing, Editing & Translation"
-      intro="Start with a book idea, a draft that needs editing, or a manuscript that’s ready for formatting or translation. Choose the service that fits the work in front of you."
-    >
-      <div className="service-essays">
-        {services.map((s) => (
-          <article key={s.title} className="group">
-            <h2 className="mt-3 font-display text-2xl leading-snug">{s.title}</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
-              {s.description} {serviceDetails[s.id]}
-            </p>
-            <Link
-              to="/service/$serviceId"
-              params={{ serviceId: s.id }}
-              className="mt-6 inline-flex items-center gap-2 text-[0.75rem] tracking-[0.14em] uppercase transition-colors group-hover:text-accent"
-            >
-              Explore {s.title.toLowerCase()}
-            </Link>
-          </article>
-        ))}
-      </div>
-
-      <section id="translation" className="mt-12 scroll-mt-28 border-t border-border pt-8">
-        <h2 className="font-display text-4xl">Manuscript and document translation</h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          Tell me what you’re translating, the source and target languages, the approximate word
-          count, and your deadline. I’ll confirm availability and give you a quote based on the
-          material.
-        </p>
-        <Link
-          to="/service/$serviceId"
-          params={{ serviceId: "translation" }}
-          className="bureau-button mt-6 inline-flex"
-        >
-          View translation services ↗
-        </Link>
-      </section>
-
-      <Link to="/contact" className="bureau-button mt-10 inline-flex">
-        Discuss your project ↗
-      </Link>
-    </PageShell>
-  );
-}
+function ServicesPage(){
+return <PageShell eyebrow="Our services" title="Where does your book need help?" intro="Choose the challenge closest to yours. Each guide explains how we work, what to send and what you can expect back.">
+<div className="folio-grid">{guides.map(([id,title,intro])=><a key={id} href={'/service/'+id}><h2>{title}</h2><p>{intro}</p><b>Explore service →</b></a>)}</div></PageShell>}

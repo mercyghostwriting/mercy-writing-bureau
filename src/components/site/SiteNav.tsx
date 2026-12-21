@@ -23,12 +23,8 @@ const NAV = [
     to: "/portfolio",
     preview: "Browse book covers and read the case studies.",
   },
-  {
-    label: "FAQ",
-    to: "/",
-    hash: "faq",
-    preview: "Find answers about timelines, revisions, and confidentiality.",
-  },
+  {label:"Investment",to:"/investment",preview:"Estimate a writing budget."},
+  {label:"Resources",to:"/resources",preview:"Read the author’s guides."},
 ] as const;
 
 export function SiteNav() {
@@ -61,19 +57,19 @@ export function SiteNav() {
     >
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8"
+        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 xl:px-8"
       >
         <Link to="/" className="bureau-wordmark" aria-label="The Writing Bureau home">
           <img src="/bureau-mark.webp" alt="" width={54} height={67} className="bureau-symbol" />
           <span>The Writing Bureau</span>
         </Link>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-7 xl:flex">
           {NAV.map((item) => (
             <li key={item.label} className="nav-preview-item">
               <Link
                 to={item.to}
-                hash={"hash" in item ? item.hash : undefined}
+                
                 activeOptions={{ exact: item.to === "/" }}
                 activeProps={{ className: "text-accent" }}
                 className="text-[0.82rem] tracking-wide text-muted-foreground transition-colors hover:text-accent"
@@ -87,7 +83,7 @@ export function SiteNav() {
           ))}
         </ul>
 
-        <div className="nav-preview-item hidden lg:block">
+        <div className="nav-preview-item hidden xl:block">
           <Link to="/contact" className="bureau-button inline-flex">
             Contact Us
           </Link>
@@ -101,7 +97,7 @@ export function SiteNav() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 xl:hidden"
         >
           <span
             className={`block h-px w-6 bg-foreground transition-transform ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
@@ -113,13 +109,13 @@ export function SiteNav() {
       </nav>
 
       {open && (
-        <div className="bureau-mobile-menu border-t border-border bg-background lg:hidden">
+        <div className="bureau-mobile-menu border-t border-border bg-background xl:hidden">
           <ul className="mx-auto flex max-w-6xl flex-col px-5 py-2">
             {NAV.map((item) => (
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  hash={"hash" in item ? item.hash : undefined}
+                  
                   activeOptions={{ exact: item.to === "/" }}
                   onClick={() => setOpen(false)}
                   className="block border-b border-border/60 py-3 text-sm text-foreground"

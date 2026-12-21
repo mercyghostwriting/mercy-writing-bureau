@@ -281,9 +281,9 @@ export const services = [
 
 export const processSteps = [
   {
-    title: "Discovery and Project Brief",
+    title: "Written consultation",
     description:
-      "We talk through your idea, audience, goals, and timeline, then agree on scope in a written brief so expectations are clear from day one.",
+      "Send a short note about your idea, reader and timeline. I reply with focused questions, then agree on scope in a written brief so expectations are clear from day one.",
   },
   {
     title: "Research and Book Strategy",
@@ -371,7 +371,7 @@ export const faqs = [
   },
   {
     q: "How does the ghostwriting process work?",
-    a: "Six stages: discovery and brief, research and strategy, outline, sample chapter approval, milestone drafting with revisions, then final editing and delivery. You review and approve at every stage, so there are no surprises at the end.",
+    a: "Six stages: written consultation and brief, research and strategy, outline, sample chapter approval, milestone drafting with revisions, then final editing and delivery. You review and approve at every stage, so there are no surprises at the end.",
   },
   {
     q: "Can you help if I only have an idea?",

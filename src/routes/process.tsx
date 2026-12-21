@@ -44,7 +44,7 @@ function ProcessPage() {
         to="/contact"
         className="mt-14 inline-block rounded-sm bg-primary px-7 py-3.5 text-[0.78rem] font-medium tracking-[0.16em] text-primary-foreground uppercase transition-colors hover:bg-accent"
       >
-        Start With a Discovery Call
+        Send a written brief
       </Link>
     </PageShell>
   );

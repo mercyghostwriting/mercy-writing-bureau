@@ -43,10 +43,7 @@ function Terms() {
             payment. My name is not attached to the work unless you choose to credit me.
           </p>
           <p>Confidentiality applies by default, and an NDA can be signed on request.</p>
-          <p className="text-foreground/70 italic">
-            [Editable placeholder: add payment schedule, deposit terms, included revision rounds,
-            cancellation and refund policy, and governing law here.]
-          </p>
+          <p>Your project agreement sets out the fee, payment dates, included revisions and arrangements for cancellations or refunds. Please review these details before accepting a proposal. We agree on any additional work and its cost in writing.</p>
           <p>Questions about these terms can be sent to {CONTACT_EMAIL}.</p>
         </div>
       </main>

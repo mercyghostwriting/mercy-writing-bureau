@@ -5,9 +5,11 @@ import { ContactIcons } from "@/components/site/ContactIcons";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
-  validateSearch: (search: Record<string, unknown>): { service?: "translation" } => ({
-    service: search.service === "translation" ? "translation" : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>) => ({
+service: typeof search.service==="string"?search.service:undefined,
+book: typeof search.book==="string"?search.book:undefined,
+words: typeof search.words==="string"||typeof search.words==="number"?String(search.words):undefined,
+}),
   head: () => ({
     meta: [
       { title: "Contact | Hire a Professional Book Ghostwriter" },
@@ -29,7 +31,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const { service } = Route.useSearch();
+  const { service,book,words } = Route.useSearch();
   return (
     <PageShell
       eyebrow="Contact"
@@ -56,8 +58,8 @@ function ContactPage() {
           </p>
         </div>
         <ContactForm
-          key={service}
-          initialService={service === "translation" ? "Translation" : ""}
+          key={[service,book,words].join()} book={book} words={words}
+          initialService={service || ""}
         />
       </div>
     </PageShell>

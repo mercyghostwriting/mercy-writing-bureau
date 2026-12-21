@@ -70,7 +70,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    meta: [
+    meta: [{property:"og:image",content:"https://mercy-writing-bureau.vercel.app/mercy-writing.webp"},
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Professional Ghostwriter | Book Ghostwriting Services" },

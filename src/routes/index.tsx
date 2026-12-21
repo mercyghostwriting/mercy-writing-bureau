@@ -44,21 +44,6 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const offers = [
-  [
-    "Book writing",
-    "Build a memoir, novel, or nonfiction book from interviews, notes, or an outline.",
-  ],
-  [
-    "Editing & publishing",
-    "Strengthen your draft, polish the prose, or prepare the manuscript for print and ebook.",
-  ],
-  [
-    "Translation",
-    "Bring a manuscript or document to readers in another language while keeping its meaning, tone, and intent.",
-  ],
-];
-
 const reasons = [
   [
     "We help you decide where to begin",
@@ -129,6 +114,7 @@ function Home() {
             />
           </div>
         </section>
+        <div className="flex flex-wrap justify-center gap-x-12 gap-y-3 px-6 py-7 bg-primary text-primary-foreground text-sm"><span>7 years of writing experience</span><a href="/portfolio" className="underline">20+ book projects</a><span>NDAs available on request</span></div>
         <section className="editorial-work">
           <div className="editorial-wrap">
             <div className="editorial-section-head">
@@ -142,36 +128,19 @@ function Home() {
         </section>
         <section className="editorial-wrap editorial-services" aria-labelledby="service-heading">
           <h2 id="service-heading">Where are you in the process?</h2>
-          <div className="service-essays">
-            {offers.map(([title, detail]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-                {title === "Translation" ? (
-                  <Link
-                    className="editorial-link"
-                    to="/service/$serviceId"
-                    params={{ serviceId: "translation" }}
-                  >
-                    Explore translation ↗
-                  </Link>
-                ) : (
-                  <Link className="editorial-link" to="/services">
-                    Explore {title.toLowerCase()} ↗
-                  </Link>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
+          <div className="folio-grid mt-10">
+<a href="/service/book-outlines"><h3>I have an idea</h3><p>Bring the notes, voice recordings or memories you’ve collected. We’ll decide where the book begins and what belongs in each chapter.</p><b>Plan my book →</b></a>
+<a href="/service/developmental-editing"><h3>I have a draft</h3><p>Find out where readers lose the thread, which scenes deserve more space and what to tackle in your next revision.</p><b>Review my draft →</b></a>
+<a href="/service/kdp-formatting"><h3>I’m ready to publish</h3><p>Prepare a finished manuscript for print or ebook, from the opening pages to the last chapter and author bio.</p><b>Prepare my files →</b></a></div>
+<div className="flex flex-wrap gap-8 mt-8"><a className="editorial-link" href="/services">All services →</a><a className="editorial-link" href="/service/translation">Translation →</a><a className="editorial-link" href="/investment">Estimate your budget →</a></div></section>
         <section className="editorial-wrap client-reviews" aria-labelledby="client-reviews-title">
           <div>
             <p className="eyebrow">Client testimonials</p>
             <h2 id="client-reviews-title">Hear it from our authors</h2>
-            <p className="mt-5 font-display text-2xl">Kathryn Zwart · Gothic personal memoir</p>
+            <p className="mt-5 font-display text-2xl">Gothic personal memoir</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               Choosing someone to work on your book can feel especially personal when the story is
-              your own. Kathryn talks about her experience working with me on a gothic personal
+              your own. The author talks about her experience working with me on a gothic personal
               memoir.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">

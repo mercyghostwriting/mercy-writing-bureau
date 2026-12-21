@@ -969,3 +969,14 @@
     padding-top: calc(4.25rem + min(82vw, 25rem));
   }
 }
+
+.folio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.3rem}
+.folio-grid>a{display:flex;flex-direction:column;padding:1.6rem;border:1px solid var(--border);background:var(--card);color:var(--foreground)}
+.folio-grid>a:is(:hover,:focus-visible){border-color:var(--primary)}
+.folio-grid :is(h2,h3),.folio-copy h2{font-family:var(--font-display);font-size:clamp(1.55rem,2.3vw,2rem);line-height:1.18;margin:.5rem 0}
+.folio-grid p,.folio-copy p{line-height:1.8;margin:.75rem 0 1.3rem}
+.folio-grid b,.folio-copy a{margin-top:auto;color:var(--primary);font-size:.95rem;text-decoration:underline;text-underline-offset:.3em}
+.folio-copy{max-width:46rem;margin-inline:auto}
+.folio-copy h2{margin-top:2rem}
+.folio-copy a{display:inline-block;margin-right:1rem;margin-bottom:.8rem}
+@media print{header,footer,nav,.folio-copy a,.folio-copy button{display:none!important}.folio-copy section{break-inside:avoid}main{padding-top:0!important}}

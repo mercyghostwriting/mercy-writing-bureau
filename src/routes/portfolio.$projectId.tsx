@@ -176,6 +176,8 @@ function CaseStudy() {
                 </figure>
               ) : null}
 
+              <div className="mt-10 border-t border-border pt-6"><h2 className="font-display text-2xl">Want to read a few pages?</h2><p className="my-3">We share excerpts only with written permission. If this manuscript is private, ask about other samples in the same genre.</p>
+<a className="underline" href={'/contact?service=sample&book='+project.id}>Request a writing sample →</a></div>
               <Link
                 to="/contact"
                 className="mt-10 inline-block rounded-sm bg-primary px-8 py-4 text-[0.78rem] font-medium tracking-[0.16em] text-primary-foreground uppercase transition-colors hover:bg-accent"

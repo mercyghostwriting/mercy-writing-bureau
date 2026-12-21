@@ -35,51 +35,11 @@ function About() {
         <div className="mx-auto max-w-6xl">
           <div className="about-spread">
             <div>
-              <h1>Book Ghostwriter For Fiction, Nonfiction and Ebooks</h1>
+              <h1>Meet Mercy, founder of The Writing Bureau</h1>
               <div className="about-bio space-y-4">
-                <p>
-                  Seven years in, and I still love the moment a client reads their finished book and
-                  says it sounds like them. That’s the job. I’m Mercy, the founder of The Writing
-                  Bureau, where I help authors turn ideas, interviews, and unfinished drafts into
-                  books they’re proud to put their names on.
-                </p>
-                <p>
-                  I ghostwrite fiction, nonfiction, memoirs, biographies, business books, and
-                  ebooks. In a memoir, my work might begin with sorting through years of memories to
-                  find the story that connects them. In a business book, it might mean turning years
-                  of experience into chapters a reader can use. For fiction, I pay particular
-                  attention to what the characters want, how the tension builds, and whether each
-                  scene earns its place.
-                </p>
-                <p>
-                  You can bring me a stack of notes, voice recordings, a chapter outline, or a draft
-                  that’s lost its direction. I start with written questions about your readers and
-                  what you want them to take from the book. For a full manuscript, we can agree on
-                  the chapter plan and review a sample chapter before I draft the rest. That gives
-                  us a chance to get the voice right while changes are still easy to make.
-                </p>
-                <p>
-                  I also take on book development, rewriting, editing, and proofreading. If your
-                  manuscript needs structural work, I look at how the chapters fit together and
-                  where readers might lose the thread. If the structure is already sound, I can
-                  focus on the sentences, consistency, and final checks. I also help prepare books
-                  for print and ebook publication.
-                </p>
-                <p>
-                  Referrals from clients and colleagues brought me to Fiverr, and I work
-                  independently through The Writing Bureau and collaborate with the creative team at{" "}
-                  <a className="editorial-link" href="https://theintercontinentalatelier.org/">
-                    The Intercontinental Atelier
-                  </a>
-                  . I keep client material confidential, agree on deadlines before work begins, and
-                  share drafts at milestones so you have a say as the book takes shape.
-                </p>
-                <p>
-                  If your book is still sitting in your notes or you’ve reached a point where you
-                  can’t see what the draft needs, tell me where you are. We can work out what it’ll
-                  take to finish it.
-                </p>
-              </div>
+<p>I’m Mercy. I started The Writing Bureau to help people write books they can recognise as their own. Over seven years of ghostwriting and editing, I’ve worked with authors who brought me everything from a single memory to a complete manuscript.</p>
+<p>One memoir taught me how much can depend on the smallest choices. The author was writing about grief. When she read the manuscript, she cried because she could hear her own voice in the pages. That’s why I ask which words you’d use, where a memory feels uncertain and what you want to leave out.</p>
+<p>I lead the editorial work and answer enquiries personally. With a novel, we might spend our first exchange untangling a character’s decision. With a business book, I’ll ask for a real example of the lesson you want readers to take away. Those details give us a place to start.</p></div>
               <div className="editorial-actions">
                 <Link to="/contact" className="bureau-button inline-flex">
                   Discuss your book ↗
