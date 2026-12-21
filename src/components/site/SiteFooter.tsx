@@ -33,6 +33,10 @@ export function SiteFooter() {
             </Link>
             <p className="mt-5">Ghostwriting, editing, and translation.</p>
             <ContactIcons showCall={false} />
+            <div className="mt-3 flex flex-wrap gap-x-6 text-sm">
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer">Fiverr <span aria-hidden="true" className="ml-1">↗</span></a>
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://www.upwork.com/freelancers/~0172761836fe698536?mp_source=share" target="_blank" rel="noopener noreferrer">Upwork <span aria-hidden="true" className="ml-1">↗</span></a>
+            </div>
             <a className="mt-4 inline-block break-all text-sm underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             <p className="mt-5 text-sm font-normal">Mercy is part of <a className="underline underline-offset-4" href="https://theintercontinentalatelier.org/" target="_blank" rel="noopener noreferrer">Intercontinental Atelier</a>.</p>
           </div>
