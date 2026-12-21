@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { projects } from "@/data/content";
 
-const published = projects.filter((project) => !project.title.includes("[Add project title]"));
 
 export function PortfolioGrid() {
   return (
     <div className="grid gap-10">
-      {published.map((project) => (
+      {projects.map((project) => (
         <article
           key={project.id}
           className="grid gap-7 border-t border-border py-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:items-center sm:gap-12"

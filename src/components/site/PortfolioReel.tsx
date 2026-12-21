@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
-const slots = Array.from({ length: 10 }, (_, index) => index + 1);
+import { projects } from "@/data/content";
 
 export function PortfolioReel() {
   const track = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ export function PortfolioReel() {
       <div
         ref={track}
         className="portfolio-reel"
-        aria-label="Ten portfolio slots"
+        aria-label="Selected book projects"
         tabIndex={0}
         onMouseEnter={() => setInteracting(true)}
         onMouseLeave={() => setInteracting(false)}
@@ -48,33 +48,14 @@ export function PortfolioReel() {
           if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
         }}
       >
-        {slots.map((slot) => (
-          <article key={slot} className="reel-card">
-            {slot === 1 ? (
-              <Link to="/portfolio/$projectId" params={{ projectId: "project-01" }}>
-                <div className="book-cover-square">
-                  <img
-                    src="/numbers-game.webp"
-                    alt="The Numbers Game! by Anthony Jones"
-                    loading="lazy"
-                  />
-                </div>
-                <h3>The Numbers Game!</h3>
-              </Link>
-            ) : (
-              <>
-                <div className="reel-placeholder">
-                  <span>Cover coming soon</span>
-                </div>
-                {slot === 2 ? (
-                  <Link to="/portfolio/$projectId" params={{ projectId: "project-02" }}>
-                    <h3>From Being Broke to Building Wealth</h3>
-                  </Link>
-                ) : (
-                  <h3>Project {slot}</h3>
-                )}
-              </>
-            )}
+        {projects.map((project) => (
+          <article key={project.id} className="reel-card">
+            <Link to="/portfolio/$projectId" params={{ projectId: project.id }}>
+              <div className="book-cover-square">
+                <img src={project.coverImage} alt={project.title} loading="lazy" />
+              </div>
+              <h3>{project.title}</h3>
+            </Link>
           </article>
         ))}
       </div>

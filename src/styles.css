@@ -578,10 +578,12 @@
 
 .book-cover-square {
   display: grid;
-  aspect-ratio: 1;
-  width: 100%;
+  aspect-ratio: 2 / 3;
+  width: min(100%, 21rem);
+  margin-inline: auto;
   overflow: hidden;
-  background: #039fbe;
+  background: transparent;
+  box-shadow: 0 8px 22px #38212b21;
 }
 .book-cover-square img {
   width: 100%;

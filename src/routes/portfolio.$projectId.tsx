@@ -34,7 +34,7 @@ export const Route = createFileRoute("/portfolio/$projectId")({
   head: ({ params }) => {
     const project = getProject(params.projectId);
     const title = project
-      ? `${project.confidential ? "Confidential Project" : project.title} | Ghostwriting Case Study`
+      ? `${project.confidential ? "Confidential Project" : project.title} | Book Portfolio`
       : "Case Study | Professional Ghostwriter";
     return {
       meta: [
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/portfolio/$projectId")({
         {
           name: "description",
           content: project
-            ? `${project.category} ghostwriting case study: scope, approach, and deliverables for ${project.internalLabel}.`
+            ? `${project.category} ghostwriting project. ${project.summary}`
             : "Ghostwriting case study.",
         },
         { property: "og:title", content: title },
@@ -59,7 +59,8 @@ export const Route = createFileRoute("/portfolio/$projectId")({
   },
 });
 
-function Row({ label, value }: { label: string; value: string }) {
+function Row({ label, value }: { label: string; value?: string }) {
+  if (!value) return null;
   return (
     <div className="border-b border-border py-5">
       <h2 className="text-[0.7rem] tracking-[0.2em] text-accent uppercase">{label}</h2>
@@ -134,20 +135,13 @@ function CaseStudy() {
                   </dt>
                   <dd className="mt-1">{project.service}</dd>
                 </div>
-                <div>
+                {project.wordCount ? (<div>
                   <dt className="text-xs tracking-[0.14em] text-muted-foreground uppercase">
                     Length
                   </dt>
                   <dd className="mt-1">{project.wordCount}</dd>
-                </div>
-                {project.author ? (
-                  <div>
-                    <dt className="text-xs tracking-[0.14em] text-muted-foreground uppercase">
-                      Author
-                    </dt>
-                    <dd className="mt-1">{project.author}</dd>
-                  </div>
-                ) : null}
+                </div>) : null}
+
                 {project.status ? (
                   <div>
                     <dt className="text-xs tracking-[0.14em] text-muted-foreground uppercase">
@@ -158,7 +152,8 @@ function CaseStudy() {
                 ) : null}
               </dl>
 
-              <Row label="Project overview" value={project.overview} />
+              <p className="mt-5 text-sm italic text-muted-foreground">Concept cover created for this portfolio.</p>
+              <Row label="About the book" value={project.overview} />
               <Row label="Client's objective" value={project.objective} />
               <Row label="Scope of work" value={project.scope} />
               <Row label="My contribution" value={project.contribution} />

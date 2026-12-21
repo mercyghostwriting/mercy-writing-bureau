@@ -9,7 +9,6 @@ export type Project = {
   internalLabel: string;
   title: string;
   subtitle?: string;
-  author?: string;
   genre?: string;
   status?: string;
   category:
@@ -20,16 +19,16 @@ export type Project = {
     | "Mystery and Thriller"
     | "Other Nonfiction";
   service: string;
-  wordCount: string;
+  wordCount?: string;
   summary: string;
   coverImage?: string;
   confidential: boolean;
   overview: string;
-  objective: string;
-  scope: string;
+  objective?: string;
+  scope?: string;
   contribution: string;
-  approach: string;
-  deliverables: string;
+  approach?: string;
+  deliverables?: string;
   result?: string;
   testimonial?: { quote: string; author: string };
 };
@@ -45,34 +44,12 @@ const categories: Project["category"][] = [
 
 export const FILTERS = ["All", ...categories] as const;
 
-function makeProject(index: number): Project {
-  const n = String(index).padStart(2, "0");
-  return {
-    id: `project-${n}`,
-    internalLabel: `Project ${n}`,
-    title: `Project ${n} — [Add project title]`,
-    category: categories[(index - 1) % categories.length],
-    service: PLACEHOLDER,
-    wordCount: PLACEHOLDER,
-    summary:
-      "[Add a short project summary here. This entry is a placeholder until verified project details are supplied.]",
-    confidential: false,
-    overview: PLACEHOLDER,
-    objective: PLACEHOLDER,
-    scope: PLACEHOLDER,
-    contribution: PLACEHOLDER,
-    approach: PLACEHOLDER,
-    deliverables: PLACEHOLDER,
-  };
-}
-
 const numbersGame: Project = {
   id: "project-01",
   internalLabel: "Project 01",
   title: "The Numbers Game!",
-  coverImage: "/numbers-game.webp",
+  coverImage: "/covers/01.webp",
   subtitle: "If the Numbers Don't Work… Neither Do You.",
-  author: "Anthony Jones",
   genre: "Financial Education / Entrepreneurship",
   status: "Completed and formatted for Lulu",
   category: "Business",
@@ -101,7 +78,7 @@ const brokeToWealth: Project = {
   id: "project-02",
   internalLabel: "Project 02",
   title: "From Being Broke to Building Wealth",
-  author: "Syed Saqib",
+  coverImage: "/covers/02.webp",
   genre: "Personal Finance and Wealth Building",
   status: "Completed manuscript",
   category: "Personal Development",
@@ -129,7 +106,115 @@ const brokeToWealth: Project = {
 export const projects: Project[] = [
   numbersGame,
   brokeToWealth,
-  ...Array.from({ length: 8 }, (_, i) => makeProject(i + 3)),
+  {
+    "id": "project-03",
+    "internalLabel": "Project 03",
+    "title": "Poop and Learn: One Minute Facts",
+    "category": "Other Nonfiction",
+    "genre": "Humor & Trivia",
+    "service": "Short-form nonfiction and cover development",
+    "wordCount": "One minute per entry",
+    "coverImage": "/covers/03.webp",
+    "confidential": false,
+    "summary": "A bathroom reader for anyone who picks up a book for a minute and ends up staying for three more facts. Open anywhere, read one entry, and come away with something worth repeating.",
+    "overview": "The joke is on the cover. Inside, each piece has about a minute to make a curious reader care about a subject they may never have thought to look up. There’s no running argument to follow and no need to remember where you stopped. Each page offers the small pleasure of finding out something unexpected in the middle of an ordinary day.",
+    "contribution": "I worked with the short reading time as a limit on how much ground each entry could cover. One interesting question, a clear explanation and a memorable detail were enough. For the cover, I leaned into the absurd seriousness of a grown man settling down with a good book in the bathroom."
+  },
+  {
+    "id": "project-04",
+    "internalLabel": "Project 04",
+    "title": "The Weight of Staying",
+    "category": "Fiction",
+    "genre": "Contemporary relationship fiction",
+    "service": "Original fiction and character development",
+    "coverImage": "/covers/04.webp",
+    "confidential": false,
+    "summary": "A young woman has built a network marketing business with the man she loves. When he betrays her, she can imagine ending the relationship. She has a much harder time imagining how she’ll earn a living the next morning.",
+    "overview": "The two of them have spent years giving other people reasons to believe in their future. Now she has to stand beside him at work while privately questioning everything they built together. Every commitment on the calendar gives them another reason to see each other. Every good day in the business makes it a little harder to decide what she can afford to leave behind.",
+    "contribution": "I wanted readers to feel the difference between deciding to leave and being able to leave. I kept bringing the couple back into the same professional space, where they still know how to work together. Their competence as partners makes the private betrayal harder to untangle."
+  },
+  {
+    "id": "project-05",
+    "internalLabel": "Project 05",
+    "title": "When the Sky Turned Pink",
+    "category": "Fiction",
+    "genre": "Contemporary romance",
+    "service": "Romance writing and dialogue development",
+    "coverImage": "/covers/05.webp",
+    "confidential": false,
+    "summary": "Two strangers meet on a seaside pier at sunset and tell each other things they usually keep to themselves. Then one of them wants to meet again.",
+    "overview": "For one evening, neither of them has to worry about what the other will think tomorrow. The light is fading, the conversation comes easily, and both expect to go home with a story about someone they once met by the sea. A second meeting changes the terms. Now each of them has to decide how much of that first evening’s honesty they can live with in daylight.",
+    "contribution": "I built the opening around the small risks people take in conversation. A question gets a more candid answer than expected. A joke gives someone a chance to change the subject. I let those choices carry the attraction so the invitation to meet again would feel like a genuine risk."
+  },
+  {
+    "id": "project-06",
+    "internalLabel": "Project 06",
+    "title": "Driving Solo",
+    "category": "Memoir",
+    "genre": "Grief and family memoir",
+    "service": "Memoir ghostwriting and structural development",
+    "wordCount": "Prologue, five chapters and epilogue",
+    "coverImage": "/covers/06.webp",
+    "confidential": false,
+    "summary": "A mother loses her son on Mother’s Day. Eleven weeks later, his father dies. While she tries to keep her business running, the time she spends alone behind the wheel becomes the one part of her day that belongs entirely to her.",
+    "overview": "People still need answers from her. There are decisions to make at work and a family whose grief has its own rhythms. In the car she can cry, pray, remember a conversation or simply sit in silence. Through those drives, the memoir follows the distance between the woman people depend on and the mother who is still trying to take in what happened.",
+    "contribution": "I worked from handwritten notes and personal recollections, using the drives as a recurring place for the narrator to speak freely. The five central chapters gave the memories a structure while leaving room for anger, faith and ordinary moments of relief to return in unexpected order."
+  },
+  {
+    "id": "project-07",
+    "internalLabel": "Project 07",
+    "title": "Daily Life in the Ancient World",
+    "category": "Other Nonfiction",
+    "genre": "Narrative history",
+    "service": "Historical nonfiction ghostwriting and revision",
+    "wordCount": "Five chapters",
+    "coverImage": "/covers/07.webp",
+    "confidential": false,
+    "summary": "What could you learn about an ancient city by following its residents through an ordinary day? These chapters explore how work, social standing and local customs shaped the choices people made.",
+    "overview": "The book takes a close look at familiar questions. Who had a say in how the day was spent? Which tasks depended on other people? What could someone’s place in society tell you about the freedoms they took for granted? Looking at daily routines makes the differences between lives in the same community easier to see.",
+    "contribution": "I wrote five chapters for general readers. When the author asked for the internal headings to come out, I rebuilt the transitions around the people in each passage. A detail about someone’s routine could lead naturally into the custom that explained it."
+  },
+  {
+    "id": "project-08",
+    "internalLabel": "Project 08",
+    "title": "The Obsidian Queen",
+    "category": "Fiction",
+    "genre": "Dark romantic fantasy",
+    "service": "Novel outlining and worldbuilding",
+    "coverImage": "/covers/08.webp",
+    "confidential": false,
+    "summary": "A woman raised among humans survives a brutal attack when the shadows heal her. They also awaken the heir to a kingdom the world believed it had destroyed.",
+    "overview": "Five dominions remain. The return of a sixth threatens to draw them into war. The one person who can teach the lost heir to control her power is a prince prophesied to kill her. When he binds his life to hers, her growing strength begins to corrupt him. Reclaiming the throne may cost her the person whose fate is now inseparable from her own.",
+    "contribution": "I developed the outline around the consequences of the binding. Each gain in power changes the balance between the two leads as well as the political balance outside their walls. I mapped those shifts from the first awakening through the battle for the throne, leaving one succession question open for the next book."
+  },
+  {
+    "id": "project-09",
+    "internalLabel": "Project 09",
+    "title": "The Disability Disclosure Playbook",
+    "category": "Other Nonfiction",
+    "genre": "Disability and employment",
+    "service": "Nonfiction editing and publication preparation",
+    "wordCount": "Approximately 50,000 words",
+    "coverImage": "/covers/09.webp",
+    "confidential": false,
+    "summary": "Should I tell my employer? Who needs to know, and how much do I want to share? This workplace guide gives readers room to consider those questions on their own terms.",
+    "overview": "A person preparing for an interview may have very different concerns from someone who has worked with the same manager for years. The book considers the timing, language and personal stakes of disclosure across working life. Readers can follow the discussion from the beginning or go straight to the question that brought them to the book.",
+    "contribution": "I approached the manuscript as a reference readers might open halfway through. I condensed repeated explanations, kept essential context close to the decisions it informed and worked on a consistent hierarchy of headings for the paperback and ebook."
+  },
+  {
+    "id": "project-10",
+    "internalLabel": "Project 10",
+    "title": "A Winter Adventure",
+    "category": "Fiction",
+    "genre": "Children’s fairy tale, ages 4–7",
+    "service": "Children’s writing and illustration planning",
+    "wordCount": "Four chapters and 16 illustration blocks",
+    "coverImage": "/covers/10.webp",
+    "confidential": false,
+    "summary": "Two friends, a cat and a winter afternoon near the Great Lake. The girls know the neighbors and the way home by heart. Then a frost fairy appears with a warning.",
+    "overview": "The Great Lake is familiar territory until the girls have a reason to look at it differently. A warning from a fairy is an unusual thing to carry through an afternoon, especially when there is still so much to explore. By the time the girls hear their mothers calling them home, the world they know has made room for a little magic.",
+    "contribution": "I planned the story across sixteen illustrated sections, listening for where a young reader would want the page to turn. The pictures could show the first glimpse of the fairy. That left the dialogue free to reveal how differently the girls understood what they had seen."
+  },
 ];
 
 export function getProject(id: string) {

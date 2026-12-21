@@ -28,7 +28,7 @@ function PortfolioPage() {
     <PageShell
       eyebrow="Portfolio"
       title="Book Project Case Studies"
-      intro="See what each manuscript needed, what I worked on, and what the author received."
+      intro="Explore the books and my role in each project. The covers are original portfolio concepts. Client names are withheld."
     >
       <PortfolioGrid />
     </PageShell>
