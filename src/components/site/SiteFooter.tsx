@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/data/content";
 import { Link } from "@tanstack/react-router";
 import { ContactIcons } from "./ContactIcons";
 
@@ -32,6 +33,8 @@ export function SiteFooter() {
             </Link>
             <p className="mt-5">Ghostwriting, editing, and translation.</p>
             <ContactIcons showCall={false} />
+            <a className="mt-4 inline-block break-all text-sm underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            <p className="mt-5 text-sm font-normal">Mercy is part of <a className="underline underline-offset-4" href="https://theintercontinentalatelier.org/" target="_blank" rel="noopener noreferrer">Intercontinental Atelier</a>.</p>
           </div>
           <div>
             <h2>Services</h2>

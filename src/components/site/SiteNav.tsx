@@ -57,7 +57,7 @@ export function SiteNav() {
       `}</style>
       <nav aria-label="Main navigation" className="visible-links mx-auto max-w-6xl">
         <Link to="/" className="bureau-wordmark" aria-label="The Writing Bureau home">
-          <img src="/bureau-mark.webp" alt="" width={54} height={67} className="bureau-symbol" />
+          <img src="/bureau-spiral.png" alt="" width={54} height={54} className="bureau-symbol" style={{borderRadius:0,objectFit:"contain",mixBlendMode:"normal",height:"auto"}} />
           <span>The Writing Bureau</span>
         </Link>
         <ul>
