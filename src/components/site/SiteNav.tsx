@@ -2,35 +2,30 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 const NAV = [
-  { label: "Home", to: "/", preview: "Browse selected book projects." },
+  { label: "Home", to: "/" },
   {
     label: "Services",
     to: "/services",
-    preview: "Find help with writing, editing, formatting, or translation.",
   },
   {
     label: "About",
     to: "/about",
-    preview: "Meet the founder and read about her writing background.",
   },
   {
     label: "How I Work",
     to: "/process",
-    preview: "See how a project moves from brief to final draft.",
   },
   {
     label: "Portfolio",
     to: "/portfolio",
-    preview: "Browse book covers and read the case studies.",
   },
-  {label:"Investment",to:"/investment",preview:"Estimate a writing budget."},
-  {label:"Resources",to:"/resources",preview:"Read the author’s guides."},
+  {label:"Investment",to:"/investment"},
+  {label:"Resources",to:"/resources"},
+  { label: "Contact Us", to: "/contact" },
 ] as const;
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -38,104 +33,41 @@ export function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [open]);
-
   return (
-    <header
-      className={`bureau-masthead sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-border bg-background/90 backdrop-blur-md"
-          : "border-b border-transparent bg-background"
-      }`}
-    >
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 xl:px-8"
-      >
+    <header className={`bureau-masthead sticky top-0 z-50 bg-background border-b border-border ${scrolled ? "backdrop-blur-md" : ""}`}>
+      <style>{`
+        .bureau-masthead nav.visible-links {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding: .65rem 2vw}
+        .bureau-masthead nav.visible-links ul {display:flex;align-items:center;gap:clamp(.1rem, .7vw, .9rem)}
+        .bureau-masthead nav.visible-links ul a {display:flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .48rem;font-size:.84rem;text-align:center}
+        .bureau-masthead nav.visible-links ul a:hover {text-decoration:underline;text-underline-offset:.35rem}
+        @media(max-width:67rem){
+          .bureau-masthead nav.visible-links {flex-direction:column;gap:.15rem;padding:.4rem .4rem .1rem}
+          .bureau-masthead nav.visible-links ul {width:100%;justify-content:space-evenly;gap:0}
+          .bureau-masthead nav.visible-links .bureau-symbol {width:2rem}
+          .editorial-home>.bureau-masthead {position:relative;background:#100b0d}
+          .editorial-home .editorial-hero-grid .editorial-hero-copy {padding-top:3rem}
+        }
+        @media(max-width:760px){
+          .bureau-masthead {position:relative}
+          .bureau-masthead nav.visible-links ul {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+          .bureau-masthead nav.visible-links ul a {font-size:clamp(.71rem,3.1vw,.84rem);padding:.25rem .08rem;line-height:1.2;overflow-wrap:anywhere}
+          .editorial-home .editorial-hero-grid img {top:0}
+          .editorial-home .editorial-hero-grid .editorial-hero-copy {padding-top:min(82vw,25rem)}
+        }
+      `}</style>
+      <nav aria-label="Main navigation" className="visible-links mx-auto max-w-6xl">
         <Link to="/" className="bureau-wordmark" aria-label="The Writing Bureau home">
           <img src="/bureau-mark.webp" alt="" width={54} height={67} className="bureau-symbol" />
           <span>The Writing Bureau</span>
         </Link>
-
-        <ul className="hidden items-center gap-7 xl:flex">
-          {NAV.map((item) => (
-            <li key={item.label} className="nav-preview-item">
-              <Link
-                to={item.to}
-                
-                activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ className: "text-accent" }}
-                className="text-[0.82rem] tracking-wide text-muted-foreground transition-colors hover:text-accent"
-              >
-                {item.label}
-              </Link>
-              <span className="nav-preview" aria-hidden="true">
-                {item.preview}
-              </span>
+        <ul>
+          {NAV.map(item => (
+            <li key={item.to}>
+              <Link to={item.to} activeOptions={{exact:item.to === "/"}} activeProps={{className:"text-accent"}}>{item.label}</Link>
             </li>
           ))}
         </ul>
-
-        <div className="nav-preview-item hidden xl:block">
-          <Link to="/contact" className="bureau-button inline-flex">
-            Contact Us
-          </Link>
-          <span className="nav-preview nav-preview-end" aria-hidden="true">
-            Share your manuscript, book idea, or translation brief.
-          </span>
-        </div>
-
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 xl:hidden"
-        >
-          <span
-            className={`block h-px w-6 bg-foreground transition-transform ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
-          />
-          <span
-            className={`block h-px w-6 bg-foreground transition-transform ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`}
-          />
-        </button>
       </nav>
-
-      {open && (
-        <div className="bureau-mobile-menu border-t border-border bg-background xl:hidden">
-          <ul className="mx-auto flex max-w-6xl flex-col px-5 py-2">
-            {NAV.map((item) => (
-              <li key={item.label}>
-                <Link
-                  to={item.to}
-                  
-                  activeOptions={{ exact: item.to === "/" }}
-                  onClick={() => setOpen(false)}
-                  className="block border-b border-border/60 py-3 text-sm text-foreground"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li className="py-4">
-              <Link
-                to="/contact"
-                onClick={() => setOpen(false)}
-                className="block rounded-sm bg-primary px-5 py-3 text-center text-[0.78rem] font-medium tracking-wider text-primary-foreground uppercase"
-              >
-                Contact Us
-              </Link>
-            </li>
-          </ul>
-        </div>
-      )}
     </header>
   );
 }
