@@ -54,8 +54,7 @@ function About() {
           <div className="px-6 lg:px-12">
           <div className="folio-copy py-10">
             <h2>What I listen for</h2>
-            <p>One author came to me with a memoir about grief. When she read the manuscript, she cried. She told me we’d captured what she had been trying to say. What mattered to her was hearing herself on the page.</p>
-            <p>That experience stays with me when I’m reading an interview transcript. I pay attention to the words someone uses twice, the moment they pause and the detail they remember most clearly. Sometimes a phrase that looks untidy in a transcript is the one I’d fight to keep in a chapter.</p>
+            <p>When I read an interview transcript, I try to hear the person speaking. I pay attention to the words someone uses twice, the moment they pause and the detail they remember most clearly. Sometimes a phrase that looks untidy in a transcript is the one I’d fight to keep in a chapter.</p>
             <h2>How we shape a book together</h2>
             <p>I lead the editorial work at The Writing Bureau. For a novel, we might spend our first exchange exploring why a character makes a particular choice. For a business book, I’ll ask you to walk me through a time you used the advice you’re giving your reader. Those conversations help us decide what the opening chapter needs to do.</p>
             <p>Once we have a direction, we share an outline or a sample passage for you to respond to. If a sentence feels too formal, tell us how you’d say it aloud. If a memory belongs off the record, we leave it out. We carry those decisions into the next draft.</p>

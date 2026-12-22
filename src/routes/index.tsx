@@ -156,10 +156,16 @@ function Home() {
           </Link>
         </section>
         <section className="editorial-wrap client-reviews" aria-labelledby="client-reviews-title">
-<div><p className="eyebrow">Project notes from Mercy</p><h2 id="client-reviews-title">Finding the voice of <em>Driving Solo</em></h2>
-<p className="mt-5 leading-relaxed">When the author read her memoir, she cried. She told me we’d captured what she had been trying to put into words. In a book about grief, she could hear her own voice telling the story.</p>
-<Link className="editorial-link mt-6 inline-block" to="/testimonials">Read more project stories →</Link>
-<div className="mt-6 flex flex-wrap gap-6"><a className="editorial-link" href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer">View Fiverr profile ↗</a><a className="editorial-link" href="https://www.upwork.com/freelancers/~0172761836fe698536?mp_source=share" target="_blank" rel="noopener noreferrer">View Upwork profile ↗</a></div></div>
+<div>
+  <p className="eyebrow">Client reviews</p>
+  <h2 id="client-reviews-title">In our clients’ words</h2>
+  <p className="mt-5 leading-relaxed">What’s it like to share an unfinished book with a ghostwriter? Read feedback from clients in their own words on Fiverr.</p>
+  <a className="bureau-button mt-7 inline-flex" href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer">Read reviews on Fiverr ↗</a>
+  <div className="mt-6 flex flex-wrap gap-6">
+    <Link className="editorial-link" to="/testimonials">Explore client stories →</Link>
+    <a className="editorial-link" href="https://www.upwork.com/freelancers/~0172761836fe698536?mp_source=share" target="_blank" rel="noopener noreferrer">View Upwork profile ↗</a>
+  </div>
+</div>
 <img src="/writing-journal.webp" width={620} height={930} alt="A burgundy journal and handwritten pages beside a window" loading="lazy" className="block w-full h-auto"/>
 </section>
 <section className="editorial-wrap flex flex-wrap items-center justify-between gap-6 py-10 border-y border-border">
