@@ -1,3 +1,4 @@
+import { ClientReviews } from "@/components/site/ClientReviews";
 import { faqs } from "@/data/content";
 import { PortfolioReel } from "@/components/site/PortfolioReel";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -155,19 +156,15 @@ function Home() {
             Tell us about your book ↗
           </Link>
         </section>
-        <section className="editorial-wrap client-reviews" aria-labelledby="client-reviews-title">
-<div>
-  <p className="eyebrow">Client reviews</p>
-  <h2 id="client-reviews-title">In our clients’ words</h2>
-  <p className="mt-5 leading-relaxed">What’s it like to share an unfinished book with a ghostwriter? Read feedback from clients in their own words on Fiverr.</p>
-  <a className="bureau-button mt-7 inline-flex" href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer">Read reviews on Fiverr ↗</a>
-  <div className="mt-6 flex flex-wrap gap-6">
-    <Link className="editorial-link" to="/testimonials">Explore client stories →</Link>
-    <a className="editorial-link" href="https://www.upwork.com/freelancers/~0172761836fe698536?mp_source=share" target="_blank" rel="noopener noreferrer">View Upwork profile ↗</a>
-  </div>
-</div>
-<img src="/writing-journal.webp" width={620} height={930} alt="A burgundy journal and handwritten pages beside a window" loading="lazy" className="block w-full h-auto"/>
-</section>
+        <section className="editorial-wrap client-reviews" style={{display:"block"}} aria-labelledby="client-reviews-title">
+<p className="eyebrow">Client reviews</p>
+<h2 className="mb-9" id="client-reviews-title">In our clients’ words</h2>
+<ClientReviews featured />
+<div className="mt-9 flex flex-wrap items-center gap-6">
+<Link className="bureau-button inline-flex" to="/testimonials">Read all 11 reviews →</Link>
+<a className="editorial-link" href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer">View on Fiverr ↗</a>
+<a className="editorial-link" href="https://www.upwork.com/freelancers/~0172761836fe698536?mp_source=share" target="_blank" rel="noopener noreferrer">View Upwork profile ↗</a>
+</div></section>
 <section className="editorial-wrap flex flex-wrap items-center justify-between gap-6 py-10 border-y border-border">
 <div><h2>What will your book cost?</h2><p className="mt-3">Enter your word count for a drafting estimate in US dollars.</p></div>
 <Link to="/investment" className="bureau-button inline-flex">Estimate my budget →</Link>
