@@ -1,48 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/site/PageShell";
-import { projects } from "@/data/content";
-
-export const Route = createFileRoute("/testimonials")({
-  component: TestimonialsPage,
-  head: () => ({
-    meta: [
-      { title: "Client Testimonials | The Writing Bureau" },
-      {
-        name: "description",
-        content:
-          "What authors, entrepreneurs and coaches say about working with The Writing Bureau on their book projects.",
-      },
-      { property: "og:title", content: "Client Testimonials" },
-      {
-        property: "og:description",
-        content: "In my clients' words — feedback from authors and business owners.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/testimonials" }],
-  }),
+import {createFileRoute} from "@tanstack/react-router";
+import {PageShell} from "@/components/site/PageShell";
+import {projects} from "@/data/content";
+export const Route=createFileRoute("/testimonials")({
+  component: Stories,
+  head:()=>({meta:[{title:"Client stories | The Writing Bureau"},{name:"description",content:"Mercy shares what happened after the writing, from a finished memoir to a fantasy sequel."}],links:[{rel:"canonical",href:"/testimonials"}]})
 });
-
-function TestimonialsPage() {
-  return (
-    <PageShell eyebrow="Testimonials" title="Hear it from our authors">
-      <section className="client-reviews">
-        <div>
-          <h2 className="font-display text-3xl">An author’s experience</h2>
-          <p className="mt-3">Gothic personal memoir</p>
-        </div>
-        <video
-          controls
-          playsInline
-          preload="none"
-          poster="/client-testimonial.webp"
-          aria-label="Client testimonial"
-        >
-          <source src="/client-testimonial.mp4" type="video/mp4" />
-        </video>
-      </section>
-
-      <div className="folio-copy mt-16"><h2>What happened after delivery</h2><p>Project notes from Mercy</p>{projects.filter(x=>x.outcome).map(x=><section key={x.id}><h2>{x.title}</h2><p>{x.outcome}</p><a href={'/portfolio/'+x.id}>Read the project story →</a></section>)}</div></PageShell>
-  );
+function Stories(){
+ return <PageShell eyebrow="Client stories" title="After the manuscript" intro="Project notes from Mercy on what authors shared with us after delivery.">
+ <div className="folio-copy">
+ {["project-06","project-08","project-02","project-03"].map(id=>{
+ const project=projects.find(x=>x.id===id);
+ if(!project?.outcome)return null;
+ return <article key={id} className="pb-8 border-b border-border"><h2>{project.title}</h2><p>{project.outcome}</p><a href={"/portfolio/"+id}>Read the case study →</a></article>})}
+ <h2>Our freelance profiles</h2><div className="mt-6 flex flex-wrap gap-6"><a className="editorial-link" href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer">View Fiverr profile ↗</a><a className="editorial-link" href="https://www.upwork.com/freelancers/~0172761836fe698536?mp_source=share" target="_blank" rel="noopener noreferrer">View Upwork profile ↗</a></div></div></PageShell>
 }

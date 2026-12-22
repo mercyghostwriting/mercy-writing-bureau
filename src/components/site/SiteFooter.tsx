@@ -8,7 +8,7 @@ const links = [
   ["About", "/about"],
   ["How I Work", "/process"],
   ["Portfolio", "/portfolio"],
-  ["Investment","/investment"], ["Resources","/resources"], ["Reviews","/testimonials"], ["FAQ", "/"],
+  ["Pricing","/investment"], ["Resources","/resources"], ["Client stories","/testimonials"], ["FAQ", "/"],
   ["Contact Us", "/contact"],
 ] as const;
 

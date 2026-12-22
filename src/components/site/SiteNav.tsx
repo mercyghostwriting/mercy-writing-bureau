@@ -19,7 +19,7 @@ const NAV = [
     label: "Portfolio",
     to: "/portfolio",
   },
-  {label:"Investment",to:"/investment"},
+  {label:"Pricing",to:"/investment"},
   {label:"Resources",to:"/resources"},
   { label: "Contact Us", to: "/contact" },
 ] as const;

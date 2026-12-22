@@ -133,37 +133,7 @@ function Home() {
 <a href="/service/developmental-editing"><h3>I have a draft</h3><p>Find out where readers lose the thread, which scenes deserve more space and what to tackle in your next revision.</p><b>Review my draft →</b></a>
 <a href="/service/kdp-formatting"><h3>I’m ready to publish</h3><p>Prepare a finished manuscript for print or ebook, from the opening pages to the last chapter and author bio.</p><b>Prepare my files →</b></a></div>
 <div className="flex flex-wrap gap-8 mt-8"><a className="editorial-link" href="/services">All services →</a><a className="editorial-link" href="/service/translation">Translation →</a><a className="editorial-link" href="/investment">Estimate your budget →</a></div></section>
-        <section className="editorial-wrap client-reviews" aria-labelledby="client-reviews-title">
-          <div>
-            <p className="eyebrow">Client testimonials</p>
-            <h2 id="client-reviews-title">Hear it from our authors</h2>
-            <p className="mt-5 font-display text-2xl">Gothic personal memoir</p>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Choosing someone to work on your book can feel especially personal when the story is
-              your own. The author talks about her experience working with me on a gothic personal
-              memoir.
-            </p>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              If you’re deciding whether to bring someone into your project, hear how another author
-              describes the experience. Then think about what would make you comfortable sharing
-              your own work: how you’d like to give feedback, which parts of the story you want to
-              handle carefully, and where you’d welcome a second perspective.
-            </p>
-            <Link className="bureau-button mt-7 inline-flex" to="/testimonials">
-              See all client testimonials ↗
-            </Link>
-          </div>
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster="/client-testimonial.webp"
-            aria-label="Client video testimonial"
-          >
-            <source src="/client-testimonial.mp4" type="video/mp4" />
-            <a href="/client-testimonial.mp4">Watch the client testimonial</a>
-          </video>
-        </section>
+        
         <section className="editorial-wrap why-bureau" aria-labelledby="why-bureau-title">
           <div className="why-bureau-lead">
             <h2 id="why-bureau-title">Why choose The Writing Bureau?</h2>
@@ -185,7 +155,18 @@ function Home() {
             Tell us about your book ↗
           </Link>
         </section>
-        <section id="faq" className="editorial-wrap homepage-faq" aria-labelledby="faq-title">
+        <section className="editorial-wrap client-reviews" aria-labelledby="client-reviews-title">
+<div><p className="eyebrow">Project notes from Mercy</p><h2 id="client-reviews-title">Finding the voice of <em>Driving Solo</em></h2>
+<p className="mt-5 leading-relaxed">When the author read her memoir, she cried. She told me we’d captured what she had been trying to put into words. In a book about grief, she could hear her own voice telling the story.</p>
+<Link className="editorial-link mt-6 inline-block" to="/testimonials">Read more project stories →</Link>
+<div className="mt-6 flex flex-wrap gap-6"><a className="editorial-link" href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer">View Fiverr profile ↗</a><a className="editorial-link" href="https://www.upwork.com/freelancers/~0172761836fe698536?mp_source=share" target="_blank" rel="noopener noreferrer">View Upwork profile ↗</a></div></div>
+<img src="/writing-journal.webp" width={620} height={930} alt="A burgundy journal and handwritten pages beside a window" loading="lazy" className="block w-full h-auto"/>
+</section>
+<section className="editorial-wrap flex flex-wrap items-center justify-between gap-6 py-10 border-y border-border">
+<div><h2>What will your book cost?</h2><p className="mt-3">Enter your word count for a drafting estimate in US dollars.</p></div>
+<Link to="/investment" className="bureau-button inline-flex">Estimate my budget →</Link>
+</section>
+<section id="faq" className="editorial-wrap homepage-faq" aria-labelledby="faq-title">
           <h2 id="faq-title">Questions authors ask before we begin</h2>
           <div className="mt-8 divide-y divide-border border-y border-border">
             {faqs.map(({ q, a }) => (
@@ -201,7 +182,7 @@ function Home() {
             ))}
           </div>
           <Link to="/contact" className="editorial-link mt-6 inline-block">
-            Ask about your project ↗
+            Start your project ↗
           </Link>
         </section>
       </main>
