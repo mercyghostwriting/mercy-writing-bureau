@@ -3,6 +3,7 @@ import {projects} from "@/data/content";
 import { CONTACT_EMAIL } from "@/data/content";
 import { useState } from "react";
 
+const direct = import.meta.env.VITE_ENQUIRY_DELIVERY === "formsubmit";
 const field = "w-full min-w-0 max-w-full border border-input bg-card p-3 text-foreground";
 
 export function ContactForm({ initialService,book,words }: { initialService: string;book?:string;words?:string }) {
@@ -10,8 +11,12 @@ export function ContactForm({ initialService,book,words }: { initialService: str
   const [draft,setDraft]=useState("");
   const [service,setService]=useState(initialService==="sample"?"Writing sample":initialService==="translation"?"Translation":initialService==="writing"?"Book writing":guides.find(g=>g[0]===initialService)?.[1]||"");
 
-  function openEmail(event: React.FormEvent<HTMLFormElement>) {
+  const [status,setStatus]=useState<"idle"|"sending"|"sent"|"error">("idle");
+  const mailLink = (body:string)=>`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(service+" enquiry")}&body=${encodeURIComponent(body)}`;
+
+  async function sendEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if(status==='sending')return;
     const data = new FormData(event.currentTarget);
     const details = [
       `Name: ${data.get("name")}`,
@@ -23,14 +28,48 @@ export function ContactForm({ initialService,book,words }: { initialService: str
       String(data.get("details")),
     ].join("\n");
     setDraft(details);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(service + " enquiry")}&body=${encodeURIComponent(details)}`;
+    if (!direct) {
+      window.location.href=mailLink(details);
+      return;
+    }
+    if (data.get("_honey")) {setStatus("error");return;}
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),20000);
+    setStatus("sending");
+    try {
+      const response=await fetch("https://formsubmit.co/ajax/"+CONTACT_EMAIL,{
+        method:"POST", signal:ctrl.signal, credentials:"omit",
+        headers:{Accept:"application/json","Content-Type":"application/json"},
+        body:JSON.stringify({
+          name:String(data.get("name")).trim(),
+          email:String(data.get("email")).trim(),
+          message:details,
+          _subject:"Mercy Writes | New book enquiry",
+          _template:"table"
+        })
+      });
+      const result=await response.json();
+      if(!response.ok || ![true,"true"].includes(result.success) || /activat|confirm your email/i.test(result.message||"")) throw Error();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  if(status==="sent")return <div role="status" className="py-8">
+    <h2 className="font-display text-3xl">Thank you for telling me about your book.</h2>
+    <p className="my-5">Your enquiry was submitted. I’ll reply to the email address you provided.</p>
+    <button type="button" className="underline" onClick={()=>{setDraft("");setStatus("idle")}}>Send another enquiry</button>
+  </div>;
 
   return (
-    <form onSubmit={openEmail} className="grid content-start gap-5">
+    <form method="post" onSubmit={sendEnquiry} aria-busy={status==="sending"} onChange={()=>{setDraft("");if(status==="error")setStatus("idle")}} className="grid content-start gap-5">
+      <fieldset disabled={status==="sending"} className="grid min-w-0 gap-5">
+      {direct&&<input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off"/>}
       <label className="grid gap-2">
         Name
-        <input name="name" autoComplete="name" className={field} required />
+        <input name="name" maxLength={100} pattern=".*\S.*" autoComplete="name" className={field} required />
       </label>
       <label className="grid gap-2">
         Email
@@ -65,19 +104,22 @@ export function ContactForm({ initialService,book,words }: { initialService: str
       <div className="grid gap-4 lg:grid-cols-2"><label className="grid gap-2">Word count (optional)<input className={field} type="number" min="1" name="words" defaultValue={words && /^\d{1,7}$/.test(words)?words:""}/></label><label className="grid gap-2">Target date (optional)<input className={field} type="date" name="deadline"/></label></div>
       <label className="grid gap-2">Project details
         <textarea
-          name="details"
+          name="details" maxLength={4500}
           rows={6} defaultValue={project&&service==="Writing sample"?"Could I read an approved excerpt from "+(project.confidential?project.genre:project.title)+" or a similar project?":""}
           className={field}
           placeholder="What are you working on? Add the word count or deadline if you know it."
           required
         />
       </label>
-      <button className="bureau-button inline-flex justify-self-start" type="submit">
-        Open email draft ↗
-      </button>
-      <p className="text-sm text-muted-foreground">
-        This opens a draft in your email app so you can review and send it.
-      </p>
-    {draft&&<div role="status"><p>If your app didn’t open, copy this draft into an email to {CONTACT_EMAIL}. You still need to send it.</p><textarea aria-label="Copy your enquiry" readOnly value={draft} onFocus={e=>e.target.select()} rows={7} className={field}/></div>}</form>
+      {direct&&<p className="text-sm text-muted-foreground">FormSubmit processes this message for delivery. Please leave out sensitive details. <a href="/privacy" className="underline">Privacy policy</a></p>}
+      <button className="bureau-button inline-flex justify-self-start" type="submit">{status==="sending"?"Sending…":direct?"Send enquiry →":"Open email draft ↗"}</button>
+      </fieldset>
+      {!direct&&<p className="text-sm text-muted-foreground">Review and send the draft in your email app.</p>}
+      {draft&&status!=="sending"&&<div role="status" className="grid gap-3">
+        <p>{direct?"I couldn’t confirm delivery. Your message is still here.":"If your email app didn’t open, copy your message below."}</p>
+        <a className="underline break-all" href={mailLink(draft)}>Email {CONTACT_EMAIL}</a>
+        <textarea aria-label="Copy your enquiry" readOnly value={draft} onFocus={e=>e.target.select()} rows={7} className={field}/>
+      </div>}
+    </form>
   );
 }

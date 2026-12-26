@@ -34,15 +34,15 @@ function Privacy() {
         <p className="eyebrow">Legal</p>
         <h1 className="mt-4 font-display text-4xl sm:text-5xl">Privacy Policy</h1>
         <div className="mt-8 space-y-5 text-sm leading-relaxed text-muted-foreground">
-          <p>
-            Details you submit through the enquiry form are used only to respond to your project and
-            are never sold or shared with third parties.
-          </p>
+          <p>I use your name, email and book details to respond to your enquiry. I do not sell this information.</p>
           <p>
             Manuscripts, notes, recordings, and any material you send remain your property and are
             stored privately. Work is only shown publicly with your written permission.
           </p>
-          <p>The enquiry form opens a draft in your own email app. I receive it only when you send it. Include a brief description and leave sensitive files out of the first message. You can contact me to request correction or deletion of your enquiry.</p>
+          {import.meta.env.VITE_ENQUIRY_DELIVERY === "formsubmit" ?
+          <p>When you select Send enquiry, FormSubmit receives your name, email and project information to deliver the message to me. FormSubmit keeps submissions for 30 days. <a className="underline" href="https://formsubmit.co/privacy.pdf">Read its privacy policy</a>. You may also email me directly.</p> :
+          <p>The form opens a draft in your email app. I receive it only when you send it.</p>}
+          <p>Please leave sensitive material out of your first message. You can contact me to request correction or deletion of your enquiry.</p>
           <p>Questions about this policy can be sent to {CONTACT_EMAIL}.</p>
         </div>
       </main>
