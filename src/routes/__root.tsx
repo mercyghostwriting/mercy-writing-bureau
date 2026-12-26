@@ -44,7 +44,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Something went wrong on this page. You can try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Professional book ghostwriting, editing, and publishing support for authors, entrepreneurs, coaches, and publishers.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "The Writing Bureau" },
+      { property: "og:site_name", content: "Mercy Writes" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

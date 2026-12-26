@@ -5,11 +5,11 @@ import { ContactIcons } from "./ContactIcons";
 const links = [
   ["Home", "/"],
   ["Services", "/services"],
-  ["About", "/about"],
+  ["About Me", "/about"],
   ["How I Work", "/process"],
   ["Portfolio", "/portfolio"],
-  ["Pricing","/investment"], ["Resources","/resources"], ["Client stories","/testimonials"], ["FAQ", "/"],
-  ["Contact Us", "/contact"],
+  ["Rates & Process","/investment"], ["Resources","/resources"], ["Testimonials","/testimonials"], ["FAQ", "/"],
+  ["Work With Me", "/contact"],
 ] as const;
 
 export function SiteFooter() {
@@ -29,16 +29,16 @@ export function SiteFooter() {
         <div className="bureau-footer-directory">
           <div>
             <Link to="/" className="colophon-name">
-              The Writing Bureau<span>.</span>
+              Mercy Writes<span>.</span>
             </Link>
-            <p className="mt-5">Ghostwriting, editing, and translation.</p>
+            <p className="mt-5">Mercy Matthew Oyedele · Ghostwriter &amp; Book Editor</p>
             <ContactIcons showCall={false} />
-            <div className="mt-3 flex flex-wrap gap-x-6 text-sm">
+            <details className="mt-4 text-sm"><summary className="cursor-pointer">Professional profiles</summary><div className="flex flex-wrap gap-x-6">
               <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer">Fiverr <span aria-hidden="true" className="ml-1">↗</span></a>
               <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://www.upwork.com/freelancers/~0172761836fe698536?mp_source=share" target="_blank" rel="noopener noreferrer">Upwork <span aria-hidden="true" className="ml-1">↗</span></a>
-            </div>
+            </div></details>
             <a className="mt-4 inline-block break-all text-sm underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-            <p className="mt-5 text-sm font-normal">Mercy is part of <a className="underline underline-offset-4" href="https://theintercontinentalatelier.org/" target="_blank" rel="noopener noreferrer">Intercontinental Atelier</a>.</p>
+            <p className="mt-5 text-sm font-normal">I’m part of <a className="underline underline-offset-4" href="https://theintercontinentalatelier.org/" target="_blank" rel="noopener noreferrer">Intercontinental Atelier</a>.</p>
           </div>
           <div>
             <h2>Services</h2>
@@ -65,7 +65,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="colophon-meta">
-          <p>© {new Date().getFullYear()} The Writing Bureau</p>
+          <p>© {new Date().getFullYear()} Mercy Writes</p>
           <div className="flex flex-wrap gap-5">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

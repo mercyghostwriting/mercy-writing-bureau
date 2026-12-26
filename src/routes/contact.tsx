@@ -16,12 +16,12 @@ words: typeof search.words==="string"||typeof search.words==="number"?String(sea
       {
         name: "description",
         content:
-          "Tell us about your book idea, word count and publishing goals. We’ll review the details and recommend the best next step for your manuscript.",
+          "Tell me about your book idea, word count and publishing goals. I’ll review the details and recommend the best next step for your manuscript.",
       },
-      { property: "og:title", content: "Contact The Writing Bureau" },
+      { property: "og:title", content: "Contact Mercy Writes" },
       {
         property: "og:description",
-        content: "Send your book idea and goals — We’ll recommend the right next step.",
+        content: "Send your book idea and goals. I’ll recommend the right next step.",
       },
       { property: "og:image", content: "https://mercy-writing-bureau.vercel.app/project-stacks.webp" },
       { property: "og:type", content: "website" },
@@ -37,8 +37,8 @@ function ContactPage() {
     <PageShell
       fullBleed
       eyebrow="Contact"
-      title="Tell Us About Your Project"
-      intro="Share a few details about your book, draft, or translation project so we can advise on scope and timing."
+      title="Tell Me About Your Book"
+      intro="Share a few details about your book, draft, or translation project so I can advise on scope and timing."
     >
       <div className="grid md:grid-cols-[46%_minmax(0,1fr)] lg:grid-cols-2">
         <div className="relative order-last aspect-[2/3] overflow-hidden bg-secondary md:order-first md:aspect-auto md:self-stretch">

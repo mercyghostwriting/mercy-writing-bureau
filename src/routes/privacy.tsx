@@ -42,7 +42,7 @@ function Privacy() {
             Manuscripts, notes, recordings, and any material you send remain your property and are
             stored privately. Work is only shown publicly with your written permission.
           </p>
-          <p>The enquiry form opens a draft in your own email app. We receive it only when you send it. Include a brief description and leave sensitive files out of the first message. You can contact us to request correction or deletion of your enquiry.</p>
+          <p>The enquiry form opens a draft in your own email app. I receive it only when you send it. Include a brief description and leave sensitive files out of the first message. You can contact me to request correction or deletion of your enquiry.</p>
           <p>Questions about this policy can be sent to {CONTACT_EMAIL}.</p>
         </div>
       </main>

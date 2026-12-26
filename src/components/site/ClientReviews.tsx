@@ -82,18 +82,19 @@ export function ClientReviews({featured=false}:{featured?:boolean}){
  const selected=featured?reviews.filter(r=>r.featured):reviews;
  return <div className={featured?"grid gap-8 lg:grid-cols-3":"grid gap-x-12 gap-y-8 md:grid-cols-2"}>
  {selected.map(({buyer,country,quote,rating})=>(
-  <figure key={buyer+quote} className="min-w-0 border-t border-primary/30 pt-5">
+  <a key={buyer+quote} href="https://www.fiverr.com/s/gvNkg9Y" target="_blank" rel="noopener noreferrer" className="block min-w-0 focus-visible:outline-2 hover:underline underline-offset-4" title="Open the service listing in a new tab">
+  <figure className="min-w-0 border-t border-primary/30 pt-5">
    <figcaption className="flex flex-wrap items-center justify-between gap-2">
-    <div><strong className="text-sm font-semibold">@{buyer}</strong>
+    <div><strong className="text-sm font-semibold">{buyer}</strong>
      <div className="mt-1 text-sm text-muted-foreground">{country}</div></div>
     <div className="text-right text-primary">
      <span aria-hidden="true" className="tracking-wider">{"★".repeat(rating)}</span>
      <span className="sr-only">{rating} out of 5 stars</span>
-     <div className="text-xs mt-1">Fiverr</div>
+     <span className="ml-2" aria-hidden="true">↗</span><span className="sr-only">Open review source in a new tab</span>
     </div>
    </figcaption>
    <blockquote className="mt-5 text-base leading-relaxed">“{quote}”</blockquote>
-  </figure>
+  </figure></a>
  ))}
  </div>
 }

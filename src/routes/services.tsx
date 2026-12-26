@@ -6,7 +6,7 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
   head: () => ({
     meta: [
-      { title: "Writing, Editing & Translation Services | The Writing Bureau" },
+      { title: "Writing, Editing & Translation Services | Mercy Writes" },
       {
         name: "description",
         content:
@@ -46,5 +46,5 @@ const serviceDetails: Record<string, string> = {
 };
 
 function ServicesPage(){
-return <PageShell eyebrow="Our services" title="Where does your book need help?" intro="Choose the challenge closest to yours. Each guide explains how we work, what to send and what you can expect back.">
+return <PageShell eyebrow="How I can help" title="Where does your book need help?" intro="Choose the challenge closest to yours. Each guide explains how I work, what to send and what you can expect back.">
 <div className="folio-grid">{guides.map(([id,title,intro])=><a key={id} href={'/service/'+id}><h2>{title}</h2><p>{intro}</p><b>Explore service →</b></a>)}</div></PageShell>}
