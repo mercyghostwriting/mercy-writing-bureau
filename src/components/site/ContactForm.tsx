@@ -64,7 +64,8 @@ export function ContactForm({ initialService,book,words }: { initialService: str
   </div>;
 
   return (
-    <form method="post" onSubmit={sendEnquiry} aria-busy={status==="sending"} onChange={()=>{setDraft("");if(status==="error")setStatus("idle")}} className="grid content-start gap-5">
+    <form action={direct?"https://formsubmit.co/"+CONTACT_EMAIL:undefined} method="post" onSubmit={sendEnquiry} aria-busy={status==="sending"} onChange={()=>{setDraft("");if(status==="error")setStatus("idle")}} className="grid content-start gap-5">
+      {direct && <input type="hidden" name="_subject" value="Mercy Writes | New book enquiry" />}
       <fieldset disabled={status==="sending"} className="grid min-w-0 gap-5">
       {direct&&<input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off"/>}
       <label className="grid gap-2">
@@ -118,6 +119,7 @@ export function ContactForm({ initialService,book,words }: { initialService: str
       {!direct&&<p className="text-sm text-muted-foreground">Review and send the draft in your email app.</p>}
       {draft&&status!=="sending"&&<div role="status" className="grid gap-3">
         <p>{direct?"I couldn’t confirm delivery. Your message is still here.":"If your email app didn’t open, copy your message below."}</p>
+        {direct && <button type="button" className="underline text-left" onClick={e=>{const form=e.currentTarget.form;if(form?.reportValidity()) form.submit()}}>Retry on FormSubmit ↗</button>}
         <a className="underline break-all" href={mailLink(draft)}>Email {CONTACT_EMAIL}</a>
         <textarea aria-label="Copy your enquiry" readOnly value={draft} onFocus={e=>e.target.select()} rows={7} className={field}/>
       </div>}
