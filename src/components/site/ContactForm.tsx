@@ -111,9 +111,10 @@ export function ContactForm({ initialService,book,words }: { initialService: str
           required
         />
       </label>
-      {direct&&<p className="text-sm text-muted-foreground">FormSubmit processes this message for delivery. Please leave out sensitive details. <a href="/privacy" className="underline">Privacy policy</a></p>}
+      {direct&&<p className="text-sm text-muted-foreground">FormSubmit processes this message for delivery and retains it for 30 days. Please leave out sensitive details. <a href="/privacy" className="underline">Privacy policy</a></p>}
       <button className="bureau-button inline-flex justify-self-start" type="submit">{status==="sending"?"Sending…":direct?"Send enquiry →":"Open email draft ↗"}</button>
       </fieldset>
+      {direct && <p className="text-sm break-words">Prefer to email me directly? <a className="underline" href={"mailto:"+CONTACT_EMAIL}>{CONTACT_EMAIL}</a></p>}
       {!direct&&<p className="text-sm text-muted-foreground">Review and send the draft in your email app.</p>}
       {draft&&status!=="sending"&&<div role="status" className="grid gap-3">
         <p>{direct?"I couldn’t confirm delivery. Your message is still here.":"If your email app didn’t open, copy your message below."}</p>
